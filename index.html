@@ -23,14 +23,14 @@
     --bg:#000000; --s1:#1c1c1e; --s2:#2c2c2e; --s3:#3a3a3c;
     --sep:rgba(84,84,88,.6); --line:rgba(255,255,255,.08); --line2:rgba(255,255,255,.14);
     --tx:#ffffff; --tx2:#98989f; --tx3:#8d8d93;
-    --ac:#0071e3; --ac-tx:#ffffff; --ac-hi:#3d9bff; --ac-soft:rgba(10,132,255,.16);
+    --ac:#d4b483; --ac-tx:#1a1408; --ac-hi:#e3c995; --ac-soft:rgba(212,180,131,.16);
     --good:#30d158; --bad:#ff453a; --warn:#ff9f0a;
     --glass:rgba(44,44,46,.55); --glass-edge:rgba(255,255,255,.16);
     --ease:cubic-bezier(.22,1,.36,1); --spring:cubic-bezier(.34,1.4,.64,1);
   }
   html{-webkit-text-size-adjust:100%}
   body{margin:0;background:var(--bg);font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","SF Pro Display",system-ui,"IBM Plex Sans Thai","Noto Sans Thai",sans-serif;-webkit-font-smoothing:antialiased;color-scheme:dark;letter-spacing:-.01em}
-  ::selection{background:rgba(10,132,255,.45);color:#fff}
+  ::selection{background:rgba(212,180,131,.4);color:#fff}
   a{color:var(--ac-hi);text-decoration:none}
   a:hover{color:#fff}
   button,input{font-family:inherit;letter-spacing:inherit}
@@ -55,19 +55,22 @@
   .dot{width:8px;height:8px;border-radius:50%;flex:none}
 
   .screen{display:flex;flex-direction:column;flex:1;padding:2px 16px 0}
-  .h1{margin:0;font-size:34px;font-weight:700;line-height:1.2;letter-spacing:-.025em;text-wrap:balance}
+  .h1{margin:0;font-size:34px;font-weight:600;line-height:1.2;letter-spacing:-.03em;text-wrap:balance}
   .h2{margin:0;font-size:20px;font-weight:700;letter-spacing:-.02em}
   .meta{font-size:15px;color:var(--tx2)}
   .fine{font-size:13px;color:var(--tx3)}
   .sec{display:flex;align-items:flex-end;justify-content:space-between;gap:8px;margin:28px 4px 10px}
 
-  .card,.receipt{background:var(--s1);border:0;border-radius:26px;color:var(--tx)}
+  .card,.receipt{background:#121214;border:.5px solid rgba(255,255,255,.09);border-radius:26px;color:var(--tx);box-shadow:inset 0 1px 0 rgba(255,255,255,.05)}
+  .card.hero,.receipt{background:#151517;border-color:rgba(212,180,131,.22)}
+  .lbl{font-size:13px;color:var(--tx2)}
+  .big{font-weight:300;letter-spacing:-.04em;line-height:1.05}
   .receipt .lbl{font-size:13px;color:var(--tx2)}
   .dash{border:0;border-top:.5px solid var(--sep);margin:0}
 
   .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:50px;padding:0 20px;border-radius:999px;font-size:17px;font-weight:600;cursor:pointer;border:0;transition:transform .35s var(--spring),background-color .2s var(--ease),filter .2s var(--ease)}
   .btn:active{transform:scale(.96)}
-  .btn-primary{background:var(--ac);color:#fff;box-shadow:inset 0 1px 0 rgba(255,255,255,.22)}
+  .btn-primary{background:var(--ac);color:var(--ac-tx);box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 8px 24px -10px rgba(212,180,131,.55)}
   .btn-primary:hover{filter:brightness(1.08)}
   .btn-ghost{background:var(--s2);color:var(--ac-hi);border:0}
   .btn-ghost:hover{background:var(--s3)}
@@ -87,7 +90,7 @@
   .seg{display:flex;gap:2px;padding:3px;border-radius:999px;background:rgba(118,118,128,.24)}
   .seg button{flex:1;min-height:34px;border-radius:999px;border:0;cursor:pointer;font-size:14px;font-weight:600;transition:background-color .25s var(--ease),color .25s var(--ease)}
 
-  .list{display:flex;flex-direction:column;border-radius:26px;background:var(--s1);overflow:hidden}
+  .list{display:flex;flex-direction:column;border-radius:26px;background:#121214;border:.5px solid rgba(255,255,255,.09);overflow:hidden}
   .li{position:relative;display:grid;align-items:center;gap:12px;width:100%;text-align:left;min-height:52px;padding:8px 16px;border:0;background:transparent;color:var(--tx);cursor:pointer;font-size:17px;transition:background-color .15s var(--ease)}
   .li::before{content:"";position:absolute;left:16px;right:0;top:0;border-top:.5px solid var(--sep)}
   .list > .li:first-child::before{display:none}
@@ -138,11 +141,15 @@
     body *{visibility:hidden}
     #mtd-report,#mtd-report *{visibility:visible}
     #mtd-report,#mtd-report *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
-    #mtd-report{position:absolute !important;inset:0 auto auto 0 !important;width:100% !important;height:auto !important;background:#fff !important;z-index:0}
+    .app > :not(#mtd-report){display:none !important}
+    .app,body > div,#dc-root > div{min-height:0 !important;width:auto !important;max-width:none !important}
+    #mtd-report{position:static !important;width:100% !important;height:auto !important;background:#fff !important;z-index:0}
     #mtd-report .rep-bar{display:none !important}
     #mtd-report > div{overflow:visible !important;height:auto !important;background:#fff !important}
     #mtd-report .rep-sheet{min-width:0 !important;padding:0 !important}
-    #mtd-report table{font-size:8.2pt !important}
+    #mtd-report table{font-size:6.6pt !important;width:100% !important}
+    #mtd-report th,#mtd-report td{padding:2px 3px !important}
+    body > div,#dc-root,#dc-root > div{display:block !important}
     #mtd-report thead{display:table-header-group}
     #mtd-report tr{page-break-inside:avoid}
   }
@@ -169,7 +176,7 @@
           <div style="margin-top:14px;display:flex;align-items:center;gap:6px">
             <button class="icon-btn" onClick="{{ prevDay }}" aria-label="วันก่อนหน้า"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" style="width:18px;height:18px"><path d="m15 18-6-6 6-6"/></svg></button>
             <label class="glass" style="position:relative;display:flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border-radius:999px;cursor:pointer;box-sizing:border-box">
-              <span style="display:flex;color:#0071e3"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" style="width:16px;height:16px"><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M16 2v4"/><path d="M8 2v4"/><path d="M3 10h18"/></svg></span>
+              <span style="display:flex;color:#d4b483"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" style="width:16px;height:16px"><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M16 2v4"/><path d="M8 2v4"/><path d="M3 10h18"/></svg></span>
               <span style="font-size:14.5px;font-weight:600;white-space:nowrap" class="tab-num">{{ entryDateText }}</span>
               <input type="date" value="{{ entryIso }}" max="{{ maxIso }}" onChange="{{ pickDate }}" onClick="{{ openPicker }}" aria-label="เลือกวันที่กรอกยอด" style="position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;border:0;padding:0">
             </label>
@@ -196,7 +203,7 @@
           <span class="pill" style="background:{{ paperPaceBg }};color:{{ paperPctColor }};animation:{{ monthPaceAnim }}">{{ monthPaceText }}</span>
         </div>
         <div style="display:flex;align-items:baseline;gap:8px;margin-top:4px">
-          <span class="num" style="font-size:32px;font-weight:600;letter-spacing:-.03em;color:{{ paperPctColor }}">{{ monthPctText }}</span>
+          <span class="num big" style="font-size:40px;color:{{ paperPctColor }}">{{ monthPctText }}</span>
           <span class="lbl">ของเป้า</span>
         </div>
         <div class="bar" style="margin-top:10px"><i style="width:{{ monthBar }}%;background:{{ paperPctColor }}"></i><em style="left:{{ monthPaceLeft }}%"></em></div>
@@ -217,7 +224,7 @@
       <div class="list">
         <sc-for list="{{ branchRows }}" as="b" hint-placeholder-count="9">
           <button class="li" onClick="{{ b.onToggle }}" aria-pressed="{{ b.pressed }}" style="grid-template-columns:22px 48px minmax(0,1fr) auto;background:{{ b.bg }}">
-            <span style="width:22px;height:22px;box-sizing:border-box;border-radius:50%;display:flex;align-items:center;justify-content:center;background:{{ b.boxBg }};border:1.5px solid {{ b.boxBorder }};color:#ffffff">
+            <span style="width:22px;height:22px;box-sizing:border-box;border-radius:50%;display:flex;align-items:center;justify-content:center;background:{{ b.boxBg }};border:1.5px solid {{ b.boxBorder }};color:#1a1408">
               <sc-if value="{{ b.on }}" hint-placeholder-val="{{ true }}"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" style="width:14px;height:14px;stroke-width:3"><path d="M20 6 9 17l-5-5"/></svg></sc-if>
             </span>
             <span class="code">{{ b.code }}</span>
@@ -251,7 +258,7 @@
       <div style="padding:16px 16px 0;display:flex;align-items:flex-start;justify-content:space-between;gap:8px">
         <div style="min-width:0">
           <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
-            <span class="pill" style="background:rgba(10,132,255,.14);color:#3d9bff;font-size:13.5px;padding:3px 11px">สาขา {{ currentBranch }}</span>
+            <span class="pill" style="background:rgba(212,180,131,.14);color:#e3c995;font-size:13.5px;padding:3px 11px">สาขา {{ currentBranch }}</span>
             <span style="font-size:13px;color:{{ dayTypeColor }}">{{ entryDateShort }} · {{ dayTypeText }}</span>
           </div>
           <h1 class="h1" style="margin-top:12px;font-size:22px">{{ fieldQuestion }}</h1>
@@ -279,7 +286,7 @@
         <div style="padding:16px 16px 0">
           <div class="card" style="padding:12px 16px 12px;border-color:{{ inputRule }};transition:border-color .2s cubic-bezier(.22,1,.36,1)">
             <div style="display:flex;align-items:baseline;justify-content:flex-end;gap:6px">
-              <span class="num" style="font-size:40px;font-weight:600;letter-spacing:-.035em;line-height:1.15;color:{{ inputColor }}">{{ displayValue }}</span>
+              <span class="num big" style="font-size:48px;line-height:1.1;color:{{ inputColor }}">{{ displayValue }}</span>
               <span class="meta">{{ fieldUnit }}</span>
             </div>
             <div style="display:flex;justify-content:space-between;gap:8px;margin-top:8px;padding-top:8px;border-top:1px solid rgba(255,255,255,.08)">
@@ -292,7 +299,7 @@
 
       <div style="margin-top:auto;padding:10px 12px 16px">
         <sc-if value="{{ isNumberStep }}" hint-placeholder-val="{{ true }}">
-          <div class="num" aria-live="polite" style="min-height:18px;padding:0 6px 6px;text-align:right;font-size:13px;color:#3d9bff">{{ calcHint }}</div>
+          <div class="num" aria-live="polite" style="min-height:18px;padding:0 6px 6px;text-align:right;font-size:13px;color:#e3c995">{{ calcHint }}</div>
           <div class="keys">
             <sc-for list="{{ keys }}" as="k" hint-placeholder-count="19">
               <button class="key" onClick="{{ k.onPress }}" aria-label="{{ k.aria }}" style="grid-column:{{ k.keySpan }};grid-row:{{ k.keyRow }};border:1px solid {{ k.keyBorder }};background:{{ k.keyBg }};color:{{ k.keyColor }}"><sc-if value="{{ k.isDel }}" hint-placeholder-val="{{ false }}"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" style="width:22px;height:22px"><path d="M20 5H9l-7 7 7 7h11a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2Z"/><path d="m18 9-6 6"/><path d="m12 9 6 6"/></svg></sc-if>{{ k.label }}</button>
@@ -320,7 +327,7 @@
           <span class="tab-num">{{ todayText }} · {{ savedCount }} สาขา</span>
         </div>
         <div style="display:flex;align-items:baseline;gap:6px;margin-top:10px">
-          <span class="num" style="font-size:36px;font-weight:600;letter-spacing:-.035em;line-height:1.1">{{ dayTotalText }}</span>
+          <span class="num big" style="font-size:44px">{{ dayTotalText }}</span>
           <span class="lbl">บาท</span>
         </div>
         <hr class="dash" style="margin:14px 0 12px">
@@ -447,7 +454,7 @@
             <span class="lbl">% MTD เทียบเป้า · ทั้งโซน</span>
             <span class="pill" style="background:{{ paperPaceBg }};color:{{ paperPctColor }};animation:{{ monthPaceAnim }}">{{ monthPaceText }}</span>
           </div>
-          <div class="num" style="margin-top:6px;font-size:48px;line-height:1.05;font-weight:600;letter-spacing:-.04em;color:{{ paperPctColor }}">{{ monthPctText }}</div>
+          <div class="num big" style="margin-top:6px;font-size:56px;color:{{ paperPctColor }}">{{ monthPctText }}</div>
           <div class="lbl" style="margin-top:4px"><span class="num" style="color:#ffffff;font-weight:600">{{ monthMtdText }}</span> จากเป้า <span class="num">{{ monthTargetText }}</span></div>
           <div style="position:relative;margin-top:28px">
             <div class="num" style="position:absolute;left:{{ monthPaceLabelLeft }}%;bottom:12px;transform:translateX(-50%);font-size:11px;white-space:nowrap;color:#98989f">Time gone {{ monthTimeGone }}</div>
@@ -481,7 +488,7 @@
           <div style="grid-column:1 / -1;padding:12px 14px 14px;border-top:1px solid rgba(255,255,255,.09)">
             <div style="display:flex;justify-content:space-between;align-items:center;gap:8px">
               <button onClick="{{ openColCal }}" style="display:flex;align-items:center;gap:7px;min-height:38px;padding:0 14px;border-radius:999px;border:0;background:#2c2c2e;color:#ffffff;font-size:14px;font-weight:500;cursor:pointer">
-                <span style="display:flex;color:#0071e3"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" style="width:16px;height:16px"><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M16 2v4"/><path d="M8 2v4"/><path d="M3 10h18"/></svg></span>
+                <span style="display:flex;color:#d4b483"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" style="width:16px;height:16px"><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M16 2v4"/><path d="M8 2v4"/><path d="M3 10h18"/></svg></span>
                 <span class="tab-num">COL {{ colRangeText }}</span>
                 <span style="display:flex;color:#8d8d93"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" style="width:14px;height:14px"><path d="m6 9 6 6 6-6"/></svg></span>
               </button>
@@ -541,8 +548,50 @@
         </div>
         <div class="fine" style="margin-top:8px;display:flex;align-items:center;gap:7px"><span style="width:1.5px;height:10px;background:rgba(255,255,255,.8)"></span>เส้นขาว = Time gone · เขียวถึง / แดงยังไม่ถึง</div>
 
+        <div class="sec">
+          <div>
+            <h2 class="h2">ปิด {{ qLabel }} ต้องทำวันละเท่าไหร่</h2>
+            <div class="fine" style="margin-top:2px">{{ qLeftText }} · Time gone {{ qTimeGoneText }}</div>
+          </div>
+        </div>
+        <div class="card hero" style="padding:18px 18px 16px">
+          <sc-if value="{{ qReady }}" hint-placeholder-val="{{ true }}">
+            <div class="lbl">ทั้งโซน · ต้องทำต่อวัน</div>
+            <div style="display:flex;align-items:baseline;gap:8px;margin-top:4px">
+              <span class="num big" style="font-size:40px">{{ qPerText }}</span><span class="meta">บาท/วัน</span>
+            </div>
+            <div class="bar" style="margin-top:14px"><i style="width:{{ qBar }}%;background:{{ qPctColor }}"></i><em style="left:{{ qPaceLeft }}%"></em></div>
+            <div class="fine" style="display:flex;justify-content:space-between;gap:8px;margin-top:8px">
+              <span>QTD <span class="num" style="color:{{ qPctColor }};font-weight:600">{{ qPctText }}</span></span>
+              <span class="num">{{ qDoneText }} / {{ qTargetText }}</span>
+            </div>
+            <div class="fine" style="margin-top:4px">ขาดอีก <span class="num" style="color:#ffffff">{{ qGapText }}</span></div>
+          </sc-if>
+          <sc-if value="{{ qMissing }}" hint-placeholder-val="{{ false }}">
+            <div class="meta">ยังตั้งเป้า {{ qLabel }} ไม่ครบ 3 เดือน · ตั้งได้ที่แท็บ ตั้งค่า แล้วตัวเลขจะคำนวณให้อัตโนมัติ</div>
+          </sc-if>
+        </div>
+        <div class="fine" style="display:grid;grid-template-columns:44px minmax(0,1fr) 104px;gap:10px;padding:14px 16px 6px">
+          <span>สาขา</span><span>% QTD</span><span style="text-align:right">ต้องทำ/วัน</span>
+        </div>
+        <div class="list">
+          <sc-for list="{{ qRows }}" as="r" hint-placeholder-count="9">
+            <button class="li" onClick="{{ r.onOpen }}" style="grid-template-columns:44px minmax(0,1fr) 104px;padding:10px 16px">
+              <span class="code" style="font-size:15px">{{ r.code }}</span>
+              <div style="display:flex;flex-direction:column;gap:7px;min-width:0">
+                <span class="num" style="font-size:13.5px;font-weight:600;color:{{ r.pctColor }}">{{ r.pctText }}</span>
+                <div class="bar" style="height:4px"><i style="width:{{ r.bar }}%;background:{{ r.pctColor }}"></i><em style="left:{{ qPaceLeft }}%;top:-3px;bottom:-3px;width:1.5px"></em></div>
+              </div>
+              <span style="display:flex;flex-direction:column;align-items:flex-end;gap:2px">
+                <span class="num" style="font-size:15px;font-weight:600;color:{{ r.needColor }}">{{ r.needText }}</span>
+                <span class="fine num" style="font-size:11.5px">{{ r.gapText }}</span>
+              </span>
+            </button>
+          </sc-for>
+        </div>
+
         <button class="btn btn-ghost" style="width:100%;margin-top:22px" onClick="{{ openReport }}"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" style="width:18px;height:18px"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/></svg>ออกรายงาน PDF (MTD)</button>
-        <div class="fine" style="margin-top:6px;text-align:center">ตารางเต็ม 15 คอลัมน์ รวม COL · แนวนอน</div>
+        <div class="fine" style="margin-top:6px;text-align:center">ตารางเต็ม 20 คอลัมน์ รวม COL และเป้าไตรมาส · แนวนอน</div>
       </div>
     </div>
   </sc-if>
@@ -632,7 +681,7 @@
           <ol style="margin:10px 0 0;padding:0;list-style:none;display:flex;flex-direction:column;gap:8px">
             <sc-for list="{{ setupSteps }}" as="st" hint-placeholder-count="5">
               <li style="display:grid;grid-template-columns:22px minmax(0,1fr);gap:10px;align-items:start">
-                <span class="tab-num" style="width:22px;height:22px;border-radius:50%;background:rgba(10,132,255,.14);color:#3d9bff;font-size:12.5px;font-weight:600;display:flex;align-items:center;justify-content:center">{{ st.n }}</span>
+                <span class="tab-num" style="width:22px;height:22px;border-radius:50%;background:rgba(212,180,131,.14);color:#e3c995;font-size:12.5px;font-weight:600;display:flex;align-items:center;justify-content:center">{{ st.n }}</span>
                 <span style="font-size:13.5px;line-height:1.6;color:#d1d1d6">{{ st.text }}</span>
               </li>
             </sc-for>
@@ -680,8 +729,8 @@
   </sc-if>
 
   <sc-if value="{{ updateBarShow }}" hint-placeholder-val="{{ false }}">
-    <div role="status" style="position:fixed;top:10px;left:50%;transform:translateX(-50%);z-index:9;width:calc(100% - 28px);max-width:400px;box-sizing:border-box;display:flex;align-items:center;gap:10px;padding:6px 6px 6px 16px;border-radius:999px;background:rgba(44,44,46,.75);-webkit-backdrop-filter:blur(24px) saturate(180%);backdrop-filter:blur(24px) saturate(180%);border:1px solid rgba(10,132,255,.4);box-shadow:0 10px 28px -8px rgba(0,0,0,.6);font-size:13px;color:#ffffff;animation:fade .3s cubic-bezier(.22,1,.36,1) both">
-      <span class="dot" style="background:#0071e3"></span>
+    <div role="status" style="position:fixed;top:10px;left:50%;transform:translateX(-50%);z-index:9;width:calc(100% - 28px);max-width:400px;box-sizing:border-box;display:flex;align-items:center;gap:10px;padding:6px 6px 6px 16px;border-radius:999px;background:rgba(44,44,46,.75);-webkit-backdrop-filter:blur(24px) saturate(180%);backdrop-filter:blur(24px) saturate(180%);border:1px solid rgba(212,180,131,.4);box-shadow:0 10px 28px -8px rgba(0,0,0,.6);font-size:13px;color:#ffffff;animation:fade .3s cubic-bezier(.22,1,.36,1) both">
+      <span class="dot" style="background:#d4b483"></span>
       <span class="tab-num" style="flex:1">{{ updateBarText }}</span>
       <sc-if value="{{ updateReady }}" hint-placeholder-val="{{ false }}">
         <button class="btn btn-primary" onClick="{{ doUpdate }}" style="min-height:34px;padding:0 12px;border-radius:9px;font-size:13px">อัปเดตเลย</button>
@@ -695,7 +744,7 @@
         <div class="grab"></div>
         <div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px">
           <h2 class="h2" style="font-size:16px">เลือกช่วงวัน COL</h2>
-          <span class="pill" style="background:rgba(10,132,255,.14);color:#3d9bff">{{ colBranchCode }}</span>
+          <span class="pill" style="background:rgba(212,180,131,.14);color:#e3c995">{{ colBranchCode }}</span>
         </div>
         <div class="tab-num" style="margin-top:4px;min-height:18px;font-size:13px;color:#98989f">{{ calHint }}</div>
         <div style="margin-top:10px;display:flex;gap:6px;flex-wrap:wrap">
@@ -743,7 +792,7 @@
           </div>
           <div style="padding:10px 12px;border-left:1px solid rgba(255,255,255,.09)">
             <div class="fine">ต้องทำ/วัน · {{ monNeedQLabel }}</div>
-            <div class="num" style="margin-top:2px;font-size:19px;font-weight:600;color:#3d9bff">{{ monNeedQ }}</div>
+            <div class="num" style="margin-top:2px;font-size:19px;font-weight:600;color:#e3c995">{{ monNeedQ }}</div>
             <div class="fine" style="margin-top:2px;font-size:11.5px">{{ monNeedQNote }}</div>
           </div>
         </div>
@@ -782,40 +831,31 @@
       </sc-if>
 
       <div style="flex:1;overflow:auto;background:#fdfdfb">
-        <div class="rep-sheet" style="padding:22px 24px;min-width:1260px">
-          <div class="rep-head" style="display:flex;align-items:flex-end;justify-content:space-between;gap:24px;padding-bottom:12px;margin-bottom:12px;border-bottom:2px solid #1b211f">
-            <div>
-              <div style="font-size:19px;font-weight:600;color:#1b211f;letter-spacing:-.01em">{{ repTitle }}</div>
-              <div style="margin-top:3px;font-size:11.5px;color:#5a625e">Zone 3 · {{ repAsOf }}</div>
-            </div>
-            <div style="display:flex">
-              <div style="padding:7px 14px 8px;border-left:1px solid #dfe3e0;min-width:96px"><div style="font-size:10px;letter-spacing:.04em;color:#5a625e">Time gone</div><div style="margin-top:2px;font-family:'IBM Plex Mono',ui-monospace,monospace;font-size:17px;font-weight:600;color:#1b211f">{{ repTimeGone }}</div></div>
-              <div style="padding:7px 14px 8px;border-left:1px solid #dfe3e0;min-width:96px"><div style="font-size:10px;letter-spacing:.04em;color:#5a625e">% MTD โซน</div><div style="margin-top:2px;font-family:'IBM Plex Mono',ui-monospace,monospace;font-size:17px;font-weight:600;color:#1b211f">{{ repTotal.pct }}</div></div>
-              <div style="padding:7px 14px 8px;border-left:1px solid #dfe3e0;min-width:96px"><div style="font-size:10px;letter-spacing:.04em;color:#5a625e">ยอดขาย MTD</div><div style="margin-top:2px;font-family:'IBM Plex Mono',ui-monospace,monospace;font-size:17px;font-weight:600;color:#1b211f">{{ repTotal.mtd }}</div></div>
-              <div style="padding:7px 14px 8px;border-left:1px solid #dfe3e0;min-width:96px"><div style="font-size:10px;letter-spacing:.04em;color:#5a625e">Forecast vs เป้า</div><div style="margin-top:2px;font-family:'IBM Plex Mono',ui-monospace,monospace;font-size:17px;font-weight:600;color:#1b211f">{{ repTotal.fcPct }}</div></div>
-            </div>
-          </div>
+        <div class="rep-sheet" style="padding:22px 24px;min-width:1560px">
+          <table class="rep-head" style="width:100%;border-collapse:collapse;margin-bottom:12px;border-bottom:2px solid #1b211f"><tr><td style="padding:0 16px 12px 0;vertical-align:bottom;white-space:nowrap"><div style="font-size:19px;font-weight:600;color:#1b211f;letter-spacing:-.01em">{{ repTitle }}</div>
+              <div style="margin-top:3px;font-size:11.5px;color:#5a625e">Zone 3 · {{ repAsOf }}</div></td><td style="padding:6px 12px 8px;border-left:1px solid #dfe3e0;vertical-align:bottom;white-space:nowrap"><div style="font-size:10px;letter-spacing:.04em;color:#5a625e">Time gone</div><div style="margin-top:2px;font-family:'IBM Plex Mono',ui-monospace,monospace;font-size:17px;font-weight:600;color:#1b211f">{{ repTimeGone }}</div></td><td style="padding:6px 12px 8px;border-left:1px solid #dfe3e0;vertical-align:bottom;white-space:nowrap"><div style="font-size:10px;letter-spacing:.04em;color:#5a625e">% MTD โซน</div><div style="margin-top:2px;font-family:'IBM Plex Mono',ui-monospace,monospace;font-size:17px;font-weight:600;color:#1b211f">{{ repTotal.pct }}</div></td><td style="padding:6px 12px 8px;border-left:1px solid #dfe3e0;vertical-align:bottom;white-space:nowrap"><div style="font-size:10px;letter-spacing:.04em;color:#5a625e">ยอดขาย MTD</div><div style="margin-top:2px;font-family:'IBM Plex Mono',ui-monospace,monospace;font-size:17px;font-weight:600;color:#1b211f">{{ repTotal.mtd }}</div></td><td style="padding:6px 12px 8px;border-left:1px solid #dfe3e0;vertical-align:bottom;white-space:nowrap"><div style="font-size:10px;letter-spacing:.04em;color:#5a625e">ต้องทำ/วัน ปิด {{ repQ }} (โซน)</div><div style="margin-top:2px;font-family:'IBM Plex Mono',ui-monospace,monospace;font-size:17px;font-weight:600;color:#5c4410">{{ repQPer }}</div></td><td style="padding:6px 12px 8px;border-left:1px solid #dfe3e0;vertical-align:bottom;white-space:nowrap"><div style="font-size:10px;letter-spacing:.04em;color:#5a625e">Forecast vs เป้า</div><div style="margin-top:2px;font-family:'IBM Plex Mono',ui-monospace,monospace;font-size:17px;font-weight:600;color:#1b211f">{{ repTotal.fcPct }}</div></td></tr></table>
           <table style="width:100%;border-collapse:collapse;font-size:11px;color:#1b211f;font-variant-numeric:tabular-nums">
             <thead>
-              <tr style="background:#1b211f;color:#f4f0e6">
-                <th rowspan="2" style="border:1px solid #dfe3e0;padding:6px 7px;text-align:center;font-weight:600">สาขา</th>
-                <th rowspan="2" style="border:1px solid #dfe3e0;padding:6px 7px;text-align:right;font-weight:600">เป้าหมายเดือนนี้<br>(บาท)</th>
-                <th rowspan="2" style="border:1px solid #dfe3e0;padding:6px 7px;text-align:right;font-weight:600">ยอดขาย MTD<br>(บาท)</th>
-                <th rowspan="2" style="border:1px solid #dfe3e0;padding:6px 7px;text-align:right;font-weight:600">% MTD</th>
-                <th rowspan="2" style="border:1px solid #dfe3e0;padding:6px 7px;text-align:right;font-weight:600">GAP คงเหลือ<br>(บาท)</th>
-                <th rowspan="2" style="border:1px solid #dfe3e0;padding:6px 7px;text-align:right;font-weight:600">เฉลี่ยต่อวันที่<br>สาขาทำได้ (บาท)</th>
-                <th rowspan="2" style="border:1px solid #dfe3e0;padding:6px 7px;text-align:right;font-weight:600">ยอดขายต่อวันที่<br>ต้องทำ (บาท)</th>
-                <th rowspan="2" style="border:1px solid #dfe3e0;padding:6px 7px;text-align:right;font-weight:600">Weekday Sale MTD<br>เฉลี่ย/วัน (บาท)</th>
-                <th rowspan="2" style="border:1px solid #dfe3e0;padding:6px 7px;text-align:right;font-weight:600">Weekend+Holiday Sale<br>MTD เฉลี่ย/วัน (บาท)</th>
-                <th rowspan="2" style="border:1px solid #dfe3e0;padding:6px 7px;text-align:right;font-weight:600">Forecast ยอดขายที่<br>คาดว่าจะปิดได้ (บาท)</th>
-                <th rowspan="2" style="border:1px solid #dfe3e0;padding:6px 7px;text-align:right;font-weight:600">Forecast<br>vs เป้า (%)</th>
-                <th rowspan="2" style="border:1px solid #dfe3e0;padding:6px 7px;text-align:right;font-weight:600">COL {{ colLabel }}<br>(ex VAT 7%, บาท)</th>
-                <th rowspan="2" style="border:1px solid #dfe3e0;padding:6px 7px;text-align:center;font-weight:600">Complaint</th>
-                <th colspan="2" style="border:1px solid #dfe3e0;padding:6px 7px;text-align:center;font-weight:600">QSC</th>
+              <tr>
+                <th bgcolor="#1b211f" rowspan="2" style="border:1px solid #dfe3e0;padding:6px 7px;text-align:center;font-weight:600;background:#1b211f;color:#f4f0e6">สาขา</th>
+                <th bgcolor="#1b211f" rowspan="2" style="border:1px solid #dfe3e0;padding:6px 7px;text-align:right;font-weight:600;background:#1b211f;color:#f4f0e6">เป้าหมายเดือนนี้<br>(บาท)</th>
+                <th bgcolor="#1b211f" rowspan="2" style="border:1px solid #dfe3e0;padding:6px 7px;text-align:right;font-weight:600;background:#1b211f;color:#f4f0e6">ยอดขาย MTD<br>(บาท)</th>
+                <th bgcolor="#1b211f" rowspan="2" style="border:1px solid #dfe3e0;padding:6px 7px;text-align:right;font-weight:600;background:#1b211f;color:#f4f0e6">% MTD</th>
+                <th bgcolor="#1b211f" rowspan="2" style="border:1px solid #dfe3e0;padding:6px 7px;text-align:right;font-weight:600;background:#1b211f;color:#f4f0e6">GAP คงเหลือ<br>(บาท)</th>
+                <th bgcolor="#1b211f" rowspan="2" style="border:1px solid #dfe3e0;padding:6px 7px;text-align:right;font-weight:600;background:#1b211f;color:#f4f0e6">เฉลี่ยต่อวันที่<br>สาขาทำได้ (บาท)</th>
+                <th bgcolor="#1b211f" rowspan="2" style="border:1px solid #dfe3e0;padding:6px 7px;text-align:right;font-weight:600;background:#1b211f;color:#f4f0e6">ยอดขายต่อวันที่<br>ต้องทำ (บาท)</th>
+                <th bgcolor="#1b211f" rowspan="2" style="border:1px solid #dfe3e0;padding:6px 7px;text-align:right;font-weight:600;background:#1b211f;color:#f4f0e6">Weekday Sale MTD<br>เฉลี่ย/วัน (บาท)</th>
+                <th bgcolor="#1b211f" rowspan="2" style="border:1px solid #dfe3e0;padding:6px 7px;text-align:right;font-weight:600;background:#1b211f;color:#f4f0e6">Weekend+Holiday Sale<br>MTD เฉลี่ย/วัน (บาท)</th>
+                <th bgcolor="#1b211f" rowspan="2" style="border:1px solid #dfe3e0;padding:6px 7px;text-align:right;font-weight:600;background:#1b211f;color:#f4f0e6">Forecast ยอดขายที่<br>คาดว่าจะปิดได้ (บาท)</th>
+                <th bgcolor="#1b211f" rowspan="2" style="border:1px solid #dfe3e0;padding:6px 7px;text-align:right;font-weight:600;background:#1b211f;color:#f4f0e6">Forecast<br>vs เป้า (%)</th>
+                <th bgcolor="#1b211f" rowspan="2" style="border:1px solid #dfe3e0;padding:6px 7px;text-align:right;font-weight:600;background:#1b211f;color:#f4f0e6">COL {{ colLabel }}<br>(ex VAT 7%, บาท)</th>
+                <th bgcolor="#5c4410" rowspan="2" style="border:1px solid #dfe3e0;padding:6px 7px;text-align:right;font-weight:600;color:#ffffff;background:#5c4410">เป้า {{ repQ }}<br>(บาท)</th><th bgcolor="#5c4410" rowspan="2" style="border:1px solid #dfe3e0;padding:6px 7px;text-align:right;font-weight:600;color:#ffffff;background:#5c4410">ยอดขาย QTD<br>(บาท)</th><th bgcolor="#5c4410" rowspan="2" style="border:1px solid #dfe3e0;padding:6px 7px;text-align:right;font-weight:600;color:#ffffff;background:#5c4410">% QTD</th><th bgcolor="#5c4410" rowspan="2" style="border:1px solid #dfe3e0;padding:6px 7px;text-align:right;font-weight:600;color:#ffffff;background:#5c4410">GAP ปิด {{ repQ }}<br>(บาท)</th><th bgcolor="#5c4410" rowspan="2" style="border:1px solid #dfe3e0;padding:6px 7px;text-align:right;font-weight:600;color:#ffffff;background:#5c4410">ต้องทำ/วัน<br>ปิด {{ repQ }} (บาท)</th>
+                <th bgcolor="#1b211f" rowspan="2" style="border:1px solid #dfe3e0;padding:6px 7px;text-align:center;font-weight:600;background:#1b211f;color:#f4f0e6">Complaint</th>
+                <th bgcolor="#1b211f" colspan="2" style="border:1px solid #dfe3e0;padding:6px 7px;text-align:center;font-weight:600;background:#1b211f;color:#f4f0e6">QSC</th>
               </tr>
-              <tr style="background:#1b211f;color:#f4f0e6">
-                <th style="border:1px solid #dfe3e0;padding:5px 7px;text-align:center;font-weight:600">Onsite</th>
-                <th style="border:1px solid #dfe3e0;padding:5px 7px;text-align:center;font-weight:600">Online</th>
+              <tr>
+                <th bgcolor="#1b211f" style="border:1px solid #dfe3e0;padding:5px 7px;text-align:center;font-weight:600;background:#1b211f;color:#f4f0e6">Onsite</th>
+                <th bgcolor="#1b211f" style="border:1px solid #dfe3e0;padding:5px 7px;text-align:center;font-weight:600;background:#1b211f;color:#f4f0e6">Online</th>
               </tr>
             </thead>
             <tbody>
@@ -824,40 +864,46 @@
                   <td style="border:1px solid #dfe3e0;padding:5px 7px;text-align:center;font-weight:600">{{ r.code }}</td>
                   <td style="border:1px solid #dfe3e0;padding:5px 7px;text-align:right">{{ r.target }}</td>
                   <td style="border:1px solid #dfe3e0;padding:5px 7px;text-align:right;color:{{ r.mtdColor }};font-weight:{{ r.mtdWeight }}">{{ r.mtd }}</td>
-                  <td style="border:1px solid #dfe3e0;padding:5px 7px;text-align:right;background:{{ r.pctBg }};color:{{ r.pctColor }}">{{ r.pct }}</td>
-                  <td style="border:1px solid #dfe3e0;padding:5px 7px;text-align:right;background:#fbdcdc;color:#9a2c2c">{{ r.gap }}</td>
+                  <td bgcolor="{{ r.pctBg }}" style="border:1px solid #dfe3e0;padding:5px 7px;text-align:right;background:{{ r.pctBg }};color:{{ r.pctColor }}">{{ r.pct }}</td>
+                  <td bgcolor="#fbdcdc" style="border:1px solid #dfe3e0;padding:5px 7px;text-align:right;background:#fbdcdc;color:#9a2c2c">{{ r.gap }}</td>
                   <td style="border:1px solid #dfe3e0;padding:5px 7px;text-align:right">{{ r.avgDone }}</td>
                   <td style="border:1px solid #dfe3e0;padding:5px 7px;text-align:right">{{ r.needPerDay }}</td>
                   <td style="border:1px solid #dfe3e0;padding:5px 7px;text-align:right">{{ r.wdAvg }}</td>
                   <td style="border:1px solid #dfe3e0;padding:5px 7px;text-align:right">{{ r.weAvg }}</td>
                   <td style="border:1px solid #dfe3e0;padding:5px 7px;text-align:right">{{ r.forecast }}</td>
-                  <td style="border:1px solid #dfe3e0;padding:5px 7px;text-align:right;background:{{ r.fcBg }};color:{{ r.fcColor }}">{{ r.fcPct }}</td>
-                  <td style="border:1px solid #dfe3e0;padding:5px 7px;text-align:right;background:#f3ead2;color:#5c4410;font-weight:600">{{ r.col }}</td>
-                  <td style="border:1px solid #dfe3e0;padding:5px 7px;text-align:center;background:#fdf3dc;color:#1b211f;font-weight:600">{{ r.complaint }}</td>
-                  <td style="border:1px solid #dfe3e0;padding:5px 7px;text-align:center;background:#fdf3dc;font-weight:600;color:{{ r.onsiteColor }}">{{ r.onsite }}</td>
-                  <td style="border:1px solid #dfe3e0;padding:5px 7px;text-align:center;background:#fdf3dc;font-weight:600;color:{{ r.onlineColor }}">{{ r.online }}</td>
+                  <td bgcolor="{{ r.fcBg }}" style="border:1px solid #dfe3e0;padding:5px 7px;text-align:right;background:{{ r.fcBg }};color:{{ r.fcColor }}">{{ r.fcPct }}</td>
+                  <td bgcolor="#f3ead2" style="border:1px solid #dfe3e0;padding:5px 7px;text-align:right;background:#f3ead2;color:#5c4410;font-weight:600">{{ r.col }}</td>
+                  <td style="border:1px solid #dfe3e0;padding:5px 7px;text-align:right">{{ r.qTarget }}</td>
+                  <td style="border:1px solid #dfe3e0;padding:5px 7px;text-align:right">{{ r.qDone }}</td>
+                  <td bgcolor="{{ r.qPctBg }}" style="border:1px solid #dfe3e0;padding:5px 7px;text-align:right;background:{{ r.qPctBg }};color:{{ r.qPctColor }}">{{ r.qPct }}</td>
+                  <td style="border:1px solid #dfe3e0;padding:5px 7px;text-align:right;color:#9a2c2c">{{ r.qGap }}</td>
+                  <td bgcolor="#f3ead2" style="border:1px solid #dfe3e0;padding:5px 7px;text-align:right;background:#f3ead2;color:#5c4410;font-weight:700">{{ r.qPer }}</td>
+                  <td bgcolor="#fdf3dc" style="border:1px solid #dfe3e0;padding:5px 7px;text-align:center;background:#fdf3dc;color:#1b211f;font-weight:600">{{ r.complaint }}</td>
+                  <td bgcolor="#fdf3dc" style="border:1px solid #dfe3e0;padding:5px 7px;text-align:center;background:#fdf3dc;font-weight:600;color:{{ r.onsiteColor }}">{{ r.onsite }}</td>
+                  <td bgcolor="#fdf3dc" style="border:1px solid #dfe3e0;padding:5px 7px;text-align:center;background:#fdf3dc;font-weight:600;color:{{ r.onlineColor }}">{{ r.online }}</td>
                 </tr>
               </sc-for>
-              <tr style="background:#ece8dc;font-weight:600">
-                <td style="border:1px solid #dfe3e0;padding:6px 7px;text-align:center">{{ repTotal.code }}</td>
-                <td style="border:1px solid #dfe3e0;padding:6px 7px;text-align:right">{{ repTotal.target }}</td>
-                <td style="border:1px solid #dfe3e0;padding:6px 7px;text-align:right">{{ repTotal.mtd }}</td>
-                <td style="border:1px solid #dfe3e0;padding:6px 7px;text-align:right">{{ repTotal.pct }}</td>
-                <td style="border:1px solid #dfe3e0;padding:6px 7px;text-align:right">{{ repTotal.gap }}</td>
-                <td style="border:1px solid #dfe3e0;padding:6px 7px;text-align:right">{{ repTotal.avgDone }}</td>
-                <td style="border:1px solid #dfe3e0;padding:6px 7px;text-align:right">{{ repTotal.needPerDay }}</td>
-                <td style="border:1px solid #dfe3e0;padding:6px 7px;text-align:right">{{ repTotal.wdAvg }}</td>
-                <td style="border:1px solid #dfe3e0;padding:6px 7px;text-align:right">{{ repTotal.weAvg }}</td>
-                <td style="border:1px solid #dfe3e0;padding:6px 7px;text-align:right">{{ repTotal.forecast }}</td>
-                <td style="border:1px solid #dfe3e0;padding:6px 7px;text-align:right">{{ repTotal.fcPct }}</td>
-                <td style="border:1px solid #dfe3e0;padding:6px 7px;text-align:right">{{ repTotal.col }}</td>
-                <td style="border:1px solid #dfe3e0;padding:6px 7px;text-align:center">{{ repTotal.complaint }}</td>
-                <td style="border:1px solid #dfe3e0;padding:6px 7px;text-align:center">{{ repTotal.onsite }}</td>
-                <td style="border:1px solid #dfe3e0;padding:6px 7px;text-align:center">{{ repTotal.online }}</td>
+              <tr style="font-weight:600">
+                <td bgcolor="#ece8dc" style="border:1px solid #dfe3e0;padding:6px 7px;background:#ece8dc;font-weight:700;text-align:center">{{ repTotal.code }}</td>
+                <td bgcolor="#ece8dc" style="border:1px solid #dfe3e0;padding:6px 7px;background:#ece8dc;font-weight:700;text-align:right">{{ repTotal.target }}</td>
+                <td bgcolor="#ece8dc" style="border:1px solid #dfe3e0;padding:6px 7px;background:#ece8dc;font-weight:700;text-align:right">{{ repTotal.mtd }}</td>
+                <td bgcolor="#ece8dc" style="border:1px solid #dfe3e0;padding:6px 7px;background:#ece8dc;font-weight:700;text-align:right">{{ repTotal.pct }}</td>
+                <td bgcolor="#ece8dc" style="border:1px solid #dfe3e0;padding:6px 7px;background:#ece8dc;font-weight:700;text-align:right">{{ repTotal.gap }}</td>
+                <td bgcolor="#ece8dc" style="border:1px solid #dfe3e0;padding:6px 7px;background:#ece8dc;font-weight:700;text-align:right">{{ repTotal.avgDone }}</td>
+                <td bgcolor="#ece8dc" style="border:1px solid #dfe3e0;padding:6px 7px;background:#ece8dc;font-weight:700;text-align:right">{{ repTotal.needPerDay }}</td>
+                <td bgcolor="#ece8dc" style="border:1px solid #dfe3e0;padding:6px 7px;background:#ece8dc;font-weight:700;text-align:right">{{ repTotal.wdAvg }}</td>
+                <td bgcolor="#ece8dc" style="border:1px solid #dfe3e0;padding:6px 7px;background:#ece8dc;font-weight:700;text-align:right">{{ repTotal.weAvg }}</td>
+                <td bgcolor="#ece8dc" style="border:1px solid #dfe3e0;padding:6px 7px;background:#ece8dc;font-weight:700;text-align:right">{{ repTotal.forecast }}</td>
+                <td bgcolor="#ece8dc" style="border:1px solid #dfe3e0;padding:6px 7px;background:#ece8dc;font-weight:700;text-align:right">{{ repTotal.fcPct }}</td>
+                <td bgcolor="#ece8dc" style="border:1px solid #dfe3e0;padding:6px 7px;background:#ece8dc;font-weight:700;text-align:right">{{ repTotal.col }}</td>
+                <td bgcolor="#ece8dc" style="border:1px solid #dfe3e0;padding:6px 7px;background:#ece8dc;font-weight:700;text-align:right">{{ repTotal.qTarget }}</td><td bgcolor="#ece8dc" style="border:1px solid #dfe3e0;padding:6px 7px;background:#ece8dc;font-weight:700;text-align:right">{{ repTotal.qDone }}</td><td bgcolor="#ece8dc" style="border:1px solid #dfe3e0;padding:6px 7px;background:#ece8dc;font-weight:700;text-align:right">{{ repTotal.qPct }}</td><td bgcolor="#ece8dc" style="border:1px solid #dfe3e0;padding:6px 7px;background:#ece8dc;font-weight:700;text-align:right">{{ repTotal.qGap }}</td><td bgcolor="#ece8dc" style="border:1px solid #dfe3e0;padding:6px 7px;background:#ece8dc;font-weight:700;text-align:right">{{ repTotal.qPer }}</td>
+                <td bgcolor="#ece8dc" style="border:1px solid #dfe3e0;padding:6px 7px;background:#ece8dc;font-weight:700;text-align:center">{{ repTotal.complaint }}</td>
+                <td bgcolor="#ece8dc" style="border:1px solid #dfe3e0;padding:6px 7px;background:#ece8dc;font-weight:700;text-align:center">{{ repTotal.onsite }}</td>
+                <td bgcolor="#ece8dc" style="border:1px solid #dfe3e0;padding:6px 7px;background:#ece8dc;font-weight:700;text-align:center">{{ repTotal.online }}</td>
               </tr>
             </tbody>
           </table>
-          <div style="margin-top:12px;font-size:10px;color:#5a625e">Forecast = ยอด MTD + (วันธรรมดาที่เหลือ × เฉลี่ยวันธรรมดา) + (วันหยุดที่เหลือ × เฉลี่ยวันหยุด) · COL = ยอดขายรวมวันที่ 21 เดือนก่อน ถึง 20 เดือนนี้ ÷ 1.07 (ไม่รวม VAT 7%)</div>
+          <div style="margin-top:12px;font-size:10px;color:#5a625e">Forecast = ยอด MTD + (วันธรรมดาที่เหลือ × เฉลี่ยวันธรรมดา) + (วันหยุดที่เหลือ × เฉลี่ยวันหยุด) · COL = ยอดขายรวมวันที่ 21 เดือนก่อน ถึง 20 เดือนนี้ ÷ 1.07 (ไม่รวม VAT 7%) · ต้องทำ/วัน ปิด {{ repQ }} = (เป้าไตรมาส − ยอดสะสมไตรมาส) ÷ วันที่เหลือในไตรมาส</div>
         </div>
       </div>
     </div>
@@ -900,11 +946,11 @@
           <h2 class="h2" style="font-size:17px">{{ sheetTitle }}</h2>
           <button class="icon-btn" onClick="{{ sheetClose }}" aria-label="ปิด"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" style="width:18px;height:18px"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button>
         </div>
-        <div class="card" style="margin-top:14px;padding:10px 14px;display:flex;align-items:baseline;justify-content:flex-end;gap:6px;border-color:rgba(10,132,255,.45)">
+        <div class="card" style="margin-top:14px;padding:10px 14px;display:flex;align-items:baseline;justify-content:flex-end;gap:6px;border-color:rgba(212,180,131,.45)">
           <span class="num" style="font-size:36px;font-weight:600;letter-spacing:-.035em">{{ sheetValue }}</span>
           <span class="meta">บาท</span>
         </div>
-        <div class="num" style="min-height:18px;padding:4px 4px 2px;text-align:right;font-size:13px;color:#3d9bff">{{ calcHint }}</div>
+        <div class="num" style="min-height:18px;padding:4px 4px 2px;text-align:right;font-size:13px;color:#e3c995">{{ calcHint }}</div>
         <div class="keys" style="margin-top:4px">
           <sc-for list="{{ keys }}" as="k" hint-placeholder-count="19">
             <button class="key" onClick="{{ k.onPress }}" aria-label="{{ k.aria }}" style="min-height:48px;grid-column:{{ k.keySpan }};grid-row:{{ k.keyRow }};border:1px solid {{ k.keyBorder }};background:{{ k.keyBg }};color:{{ k.keyColor }}"><sc-if value="{{ k.isDel }}" hint-placeholder-val="{{ false }}"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" style="width:22px;height:22px"><path d="M20 5H9l-7 7 7 7h11a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2Z"/><path d="m18 9-6 6"/><path d="m12 9 6 6"/></svg></sc-if>{{ k.label }}</button>
@@ -932,17 +978,17 @@ const BRANCHES = [
   { code: 'SMA', day: 94600,  cat: 20100, w: 0.0902 },
   { code: 'YCR', day: 90400,  cat: 11100, w: 0.0862 }
 ];
-// เป้าจากชีต "ตั้งค่าเป้าหมาย" (ม.ค.–ก.ย. 2026); ต.ค.–ธ.ค. ยังไม่กรอก
+// เป้าจากชีต "ตั้งค่าเป้าหมาย" (ม.ค.–ธ.ค. 2026) — ใช้ตอนยังไม่เชื่อมชีต; เชื่อมแล้วโหลดจากชีตทับ
 const TARGETS = {
-  ACP: [4200000,3650000,4000000,4510000,4440000,4050000,4850000,4850000,4500000,null,null,null],
-  ZR:  [2200000,2100000,2200000,2370000,2380000,2250000,2760000,2720000,2420000,null,null,null],
-  TU:  [3750000,3400000,3750000,3880000,4050000,3070000,3540000,4050000,3910000,null,null,null],
-  FPR: [6300000,5300000,5900000,6440000,6450000,6210000,6340000,6580000,5980000,null,null,null],
-  BU:  [1310000,1020000,1370000,1310000,1140000,750000,1100000,1240000,1160000,null,null,null],
-  MVR: [3290000,3000000,3210000,3350000,3300000,3250000,3390000,3540000,3370000,null,null,null],
-  CAY: [3150000,2800000,3150000,2800000,2710000,2790000,3120000,3170000,2810000,null,null,null],
-  SMA: [2500000,2300000,2500000,2760000,2730000,2610000,2600000,2650000,2550000,null,null,null],
-  YCR: [2530000,2310000,2460000,2740000,2630000,2530000,2720000,2800000,2580000,null,null,null]
+  ACP: [4200000,3650000,4000000,4510000,4440000,4050000,4850000,4850000,4500000,4550000,3900000,4550000],
+  ZR:  [2200000,2100000,2200000,2370000,2380000,2250000,2760000,2720000,2420000,2320000,2440000,2540000],
+  TU:  [3750000,3400000,3750000,3880000,4050000,3070000,3540000,4050000,3910000,3860000,3900000,3440000],
+  FPR: [6300000,5300000,5900000,6440000,6450000,6210000,6340000,6580000,5980000,6270000,5860000,6370000],
+  BU:  [1310000,1020000,1370000,1310000,1140000,750000,1100000,1240000,1160000,1200000,1250000,950000],
+  MVR: [3290000,3000000,3210000,3350000,3300000,3250000,3390000,3540000,3370000,3540000,3330000,3630000],
+  CAY: [3150000,2800000,3150000,2800000,2710000,2790000,3120000,3170000,2810000,3450000,2800000,3350000],
+  SMA: [2500000,2300000,2500000,2760000,2730000,2610000,2600000,2650000,2550000,2320000,2460000,2620000],
+  YCR: [2530000,2310000,2460000,2740000,2630000,2530000,2720000,2800000,2580000,2840000,2600000,2760000]
 };
 // วันหยุดนักขัตฤกษ์ 2569/2026 จากชีต
 const HOLIDAYS = [
@@ -957,7 +1003,7 @@ const HOLIDAYS = [
   ['2026-10-23','วันปิยมหาราช'],['2026-12-05','วันพ่อแห่งชาติ'],['2026-12-07','วันหยุดชดเชยวันพ่อแห่งชาติ'],
   ['2026-12-10','วันรัฐธรรมนูญ'],['2026-12-31','วันสิ้นปี']
 ];
-const APP_VERSION = '1.9.4';
+const APP_VERSION = '1.9.6';
 const NOW = new Date();
 const TODAY = { y: NOW.getFullYear(), m: NOW.getMonth(), d: NOW.getDate() };
 const IDX = new WeakMap();
@@ -1217,8 +1263,8 @@ class Component extends DCLogic {
     const win = window.open('', '_blank');
     if (win) win.document.write('<p style="font-family:sans-serif;padding:24px">กำลังสร้าง PDF…</p>');
     this.setState({ pdfBusy: true, pdfUrl: '' });
-    const body = sheet.outerHTML.replace(/min-width:\s*1260px;?/, '');
-    const html = '<ht'+'ml><he'+'ad><meta charset="utf-8"><style>@page{size:A4 landscape;margin:8mm}body{margin:0;font-family:Tahoma,Arial,sans-serif;background:#fff}table{font-size:7.6pt !important}th,td{padding:3px 4px !important}<\/style><\/head><bo'+'dy>' + body + '<\/body><\/html>';
+    const body = sheet.outerHTML.replace(/min-width:\s*1560px;?/, '');
+    const html = '<ht'+'ml><he'+'ad><meta charset="utf-8"><style>@page{size:A4 landscape;margin:8mm}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}body{margin:0;font-family:Tahoma,Arial,sans-serif;background:#fff}table{font-size:6.6pt !important}th,td{padding:2px 3px !important}<\/style><\/head><bo'+'dy>' + body + '<\/body><\/html>';
     const name = 'Zone3 MTD ' + isoOf(TODAY);
     const r = await this.api('makePdf', { html: html, name: name });
     this.setState({ pdfBusy: false, pdfUrl: r.ok ? r.url : '' });
@@ -1291,7 +1337,7 @@ class Component extends DCLogic {
     const ym = s.colCalYM || { y: TODAY.y, m: TODAY.m };
     const dr = s.colDraft || { a: null, b: null };
     const ka = dr.a ? K(dr.a) : 0, kb = dr.b ? K(dr.b) : 0, kt = K(TODAY);
-    const BAND = 'rgba(10,132,255,.16)';
+    const BAND = 'rgba(212,180,131,.16)';
     const cells = [];
     const blank = { label: '', band: 'transparent', bg: 'transparent', color: 'transparent', ring: '0', weight: '500', cursor: 'default', disabled: true, onPick: null };
     for (let i = new Date(ym.y, ym.m, 1).getDay(); i > 0; i--) cells.push(blank);
@@ -1307,8 +1353,8 @@ class Component extends DCLogic {
       }
       cells.push({
         label: d, band: band,
-        bg: end ? '#0071e3' : 'transparent',
-        color: end ? '#ffffff' : future ? 'rgba(255,255,255,.25)' : inR ? '#3d9bff' : '#ffffff',
+        bg: end ? '#d4b483' : 'transparent',
+        color: end ? '#1a1408' : future ? 'rgba(255,255,255,.25)' : inR ? '#e3c995' : '#ffffff',
         ring: k === kt && !end ? '1px solid rgba(255,255,255,.4)' : '0',
         weight: end ? '700' : '500', cursor: future ? 'default' : 'pointer', disabled: future,
         onPick: future ? null : () => this.pickColDay(o)
@@ -1482,6 +1528,7 @@ class Component extends DCLogic {
         col: this.colFor(b.code)
       };
     });
+    rows.forEach(r => { r.q = this.closeNeed(r.code, r); });
     const sum = k => rows.reduce((a, r) => a + (r[k] || 0), 0);
     const qAvg = k => {
       const v = rows.map(r => r[k]).filter(x => x != null);
@@ -1498,7 +1545,14 @@ class Component extends DCLogic {
         wdAvg: sum('wdAvg'), weAvg: sum('weAvg'),
         forecast: tFc, fcPct: tTarget ? tFc / tTarget * 100 : 0,
         complaint: sum('complaint'), onsite: qAvg('onsite'), online: qAvg('online'),
-        col: sum('col')
+        col: sum('col'),
+        q: (() => {
+          const qs = rows.map(r => r.q);
+          const qT = qs.reduce((a, x) => a + x.qTarget, 0), qD = qs.reduce((a, x) => a + x.qDone, 0);
+          const qG = Math.max(0, qT - qD), left = qs.length ? qs[0].leftQ : 0;
+          return { q: qs.length ? qs[0].q : '', qMissing: qs.some(x => x.qMissing), qTarget: qT, qDone: qD, qGap: qG, leftQ: left,
+            qPer: qs.reduce((a, x) => a + x.qPer, 0), qPct: qT ? qD / qT * 100 : 0, qTimeGone: qs.length ? qs[0].qTimeGone : 0 };
+        })()
       },
       asOf: (asOf || TODAY.d) + ' ' + MONTHS[m] + ' ' + BE(y),
       colLabel: this.colCycle().label,
@@ -1518,7 +1572,9 @@ class Component extends DCLogic {
       else leftQ += daysIn(y, qm);
     }
     const mGap = Math.max(0, row.target - row.mtd), qGap = Math.max(0, qTarget - qDone);
-    return { mNoTarget: !row.target, qMissing, mGap, leftM, mPer: leftM ? mGap / leftM : 0, qGap, leftQ, qPer: leftQ ? qGap / leftQ : 0, q: 'Q' + (q0 / 3 + 1) };
+    let qDays = 0; for (let qm = q0; qm < q0 + 3; qm++) qDays += daysIn(y, qm);
+    return { mNoTarget: !row.target, qMissing, mGap, leftM, mPer: leftM ? mGap / leftM : 0, qGap, leftQ, qPer: leftQ ? qGap / leftQ : 0, q: 'Q' + (q0 / 3 + 1),
+      qTarget, qDone, qPct: qTarget ? qDone / qTarget * 100 : 0, qTimeGone: qDays ? (qDays - leftQ) / qDays * 100 : 0 };
   }
 
   target(code, m) { const r = this.state.targets[code]; return (r && r[m]) || 0; }
@@ -1794,7 +1850,7 @@ class Component extends DCLogic {
       colChips: BRANCHES.map(b => {
         const on = b.code === (s.colBranch || BRANCHES[0].code);
         return { label: b.code, onPick: () => this.setState({ colBranch: b.code }),
-          bg: on ? 'rgba(10,132,255,.14)' : 'transparent', color: on ? '#3d9bff' : '#98989f', border: on ? 'rgba(10,132,255,.55)' : 'rgba(255,255,255,.14)' };
+          bg: on ? 'rgba(212,180,131,.14)' : 'transparent', color: on ? '#e3c995' : '#98989f', border: on ? 'rgba(212,180,131,.55)' : 'rgba(255,255,255,.14)' };
       }),
       syncNow: () => { if (this.connected) this.refresh(); else this.setState({ tab: 'settings', setTab: 'connect' }); },
       syncNowLabel: this.connected ? (s.syncing ? 'กำลังอัปเดต…' : 'อัปเดตยอดล่าสุด') : 'ยังไม่เชื่อมต่อชีต',
@@ -1810,7 +1866,7 @@ class Component extends DCLogic {
       mascotLg: Math.round(206 * (this.props.mascotScale ?? 1)),
       starsEnabled: this.props.starsEnabled ?? true,
 
-      syncDot: !this.connected ? '#8d8d93' : (s.syncing || !s.synced ? '#0071e3' : '#30d158'),
+      syncDot: !this.connected ? '#8d8d93' : (s.syncing || !s.synced ? '#d4b483' : '#30d158'),
       syncLabel: !this.connected ? 'ออฟไลน์' : (s.syncing || !s.synced ? 'กำลังซิงก์…' : (s.lastSync ? 'ซิงก์ ' + hm2(s.lastSync) : 'เชื่อมต่อแล้ว')),
       syncSummary: s.synced ? 'เขียนลงชีต “บันทึกยอดขายรายวัน” แล้ว · ro.m.ares.ares@gmail.com' : 'กำลังเขียนลง Google Sheet…',
 
@@ -1827,9 +1883,9 @@ class Component extends DCLogic {
           targetText: fmt(this.target(b.code, m)),
           on: on, pressed: on ? 'true' : 'false',
           filled: isFilled(this.entry(b.code)),
-          bg: on ? 'rgba(10,132,255,.06)' : 'transparent',
-          boxBg: on ? '#0071e3' : 'transparent',
-          boxBorder: on ? '#0071e3' : 'rgba(255,255,255,.3)',
+          bg: on ? 'rgba(212,180,131,.06)' : 'transparent',
+          boxBg: on ? '#d4b483' : 'transparent',
+          boxBorder: on ? '#d4b483' : 'rgba(255,255,255,.3)',
           stateText: (() => { const x = this.entry(b.code); return isFilled(x) ? fmt((x.pos || 0) + (x.cat || 0)) : ''; })(),
           onToggle: () => {
             const next = s.selected.indexOf(b.code) >= 0
@@ -1847,13 +1903,13 @@ class Component extends DCLogic {
 
       currentBranch: cur.code,
       branchPos: (s.bi + 1) + '/' + this.list.length,
-      progressDots: this.list.map((b, i) => ({ bg: i < s.bi ? '#0071e3' : (i === s.bi ? 'rgba(10,132,255,.5)' : 'rgba(255,255,255,.1)') })),
+      progressDots: this.list.map((b, i) => ({ bg: i < s.bi ? '#d4b483' : (i === s.bi ? 'rgba(212,180,131,.5)' : 'rgba(255,255,255,.1)') })),
       fieldQuestion: questions[this.step],
       fieldHint: hints[this.step],
       fieldUnit: 'บาท',
       displayValue: s.buf === '' ? '0' : fmt(parseInt(s.buf, 10)),
       inputColor: s.buf === '' ? '#636366' : '#ffffff',
-      inputRule: s.buf === '' ? 'rgba(255,255,255,.09)' : 'rgba(10,132,255,.6)',
+      inputRule: s.buf === '' ? 'rgba(255,255,255,.09)' : 'rgba(212,180,131,.6)',
       compareLabel: this.step === 'pos' ? 'เฉลี่ยต่อวันจากเป้า ' + fmt(avgDay) : 'ค่าที่บันทึกล่าสุด',
       compareValue: this.step === 'pos'
         ? (s.buf === '' ? '—' : (diff >= 0 ? '+' : '−') + fmt(Math.abs(diff)))
@@ -1864,10 +1920,10 @@ class Component extends DCLogic {
         isDel: k === 'del',
         aria: ({ del: 'ลบ', C: 'ล้าง', '÷': 'หาร', '×': 'คูณ', '-': 'ลบออก', '+': 'บวก', '=': 'เท่ากับ' })[k] || k,
         onPress: () => this.press(k),
-        keyColor: k === '=' ? '#ffffff' : (k === '+' || k === '-' || k === '×' || k === '÷') ? '#3d9bff' : (k === 'C' ? '#ff453a' : '#ffffff'),
-        keyBg: k === '=' ? '#0071e3' : (k === '+' || k === '-' || k === '×' || k === '÷')
+        keyColor: k === '=' ? '#1a1408' : (k === '+' || k === '-' || k === '×' || k === '÷') ? '#e3c995' : (k === 'C' ? '#ff453a' : '#ffffff'),
+        keyBg: k === '=' ? '#d4b483' : (k === '+' || k === '-' || k === '×' || k === '÷')
           ? '#3a3a3c' : '#2c2c2e',
-        keyBorder: k === '=' ? '#0071e3' : 'transparent',
+        keyBorder: k === '=' ? '#d4b483' : 'transparent',
         keySpan: 'span 1',
         keyRow: k === '=' ? 'span 2' : 'span 1'
       })),
@@ -1877,12 +1933,12 @@ class Component extends DCLogic {
       goBack: () => this.back(),
       quickFill: () => this.fillAll(),
       phBusy: !!s.photoBusy, phDone: !s.photoBusy && !!e.photo, phEmpty: !s.photoBusy && !e.photo,
-      photoIconBg: e.photo && !s.photoBusy ? 'rgba(48,209,88,.16)' : 'rgba(10,132,255,.14)',
-      photoIconColor: e.photo && !s.photoBusy ? '#30d158' : '#3d9bff',
+      photoIconBg: e.photo && !s.photoBusy ? 'rgba(48,209,88,.16)' : 'rgba(212,180,131,.14)',
+      photoIconColor: e.photo && !s.photoBusy ? '#30d158' : '#e3c995',
       photoLabel: s.photoBusy ? 'กำลังอัปโหลด…' : (e.photoName ? 'แนบรูปแล้ว · ' + e.photoName : (e.photo ? 'มีรูปใบสรุปเดิมใน Drive แล้ว · แตะเพื่อเปลี่ยนรูป' : 'ถ่ายรูป หรือเลือกจากคลัง')),
       skipPhotoLabel: e.photo ? 'ใช้รูปเดิม · ถัดไป' : 'ข้ามขั้นนี้',
-      photoBorder: e.photo ? 'rgba(48,209,88,.5)' : 'rgba(10,132,255,.45)',
-      photoBg: e.photo ? 'rgba(48,209,88,.06)' : 'rgba(10,132,255,.04)',
+      photoBorder: e.photo ? 'rgba(48,209,88,.5)' : 'rgba(212,180,131,.45)',
+      photoBg: e.photo ? 'rgba(48,209,88,.06)' : 'rgba(212,180,131,.04)',
       attachPhoto: () => this.pickPhoto(),
       photoInputRef: el => { this.fileInput = el; },
       onPhotoPick: ev => this.onPhotoPick(ev),
@@ -1937,6 +1993,31 @@ class Component extends DCLogic {
       syncAnim: this.connected && !s.syncing ? 'ping 2.4s cubic-bezier(.22,1,.36,1) infinite' : 'none',
       monthPaceBg: rep.total.pct >= tg ? 'rgba(143,208,165,.12)' : 'rgba(227,154,154,.12)',
       monthAheadCount: rep.rows.filter(r => r.pct >= tg).length + '/' + rep.rows.length + ' สาขาถึง Time gone',
+      qLabel: rep.total.q.q,
+      qMissing: rep.total.q.qMissing,
+      qReady: !rep.total.q.qMissing,
+      qPctText: rep.total.q.qPct.toFixed(1) + '%',
+      qPctColor: rep.total.q.qPct >= rep.total.q.qTimeGone ? GOOD : BAD,
+      qBar: Math.min(100, rep.total.q.qPct).toFixed(1),
+      qPaceLeft: rep.total.q.qTimeGone.toFixed(1),
+      qTimeGoneText: rep.total.q.qTimeGone.toFixed(1) + '%',
+      qDoneText: fmt(rep.total.q.qDone), qTargetText: fmt(rep.total.q.qTarget),
+      qGapText: rep.total.q.qGap ? fmt(rep.total.q.qGap) : 'ถึงเป้าแล้ว',
+      qPerText: rep.total.q.qMissing ? '–' : (rep.total.q.qGap ? fmt(rep.total.q.qPer) : 'ถึงเป้าแล้ว'),
+      qLeftText: 'เหลือ ' + rep.total.q.leftQ + ' วัน',
+      qRows: rep.rows.map(r => {
+        const q = r.q, ok = q.qPct >= q.qTimeGone;
+        return {
+          code: r.code,
+          pctText: q.qMissing ? '–' : q.qPct.toFixed(1) + '%',
+          pctColor: q.qMissing ? '#8d8d93' : (ok ? GOOD : BAD),
+          bar: q.qMissing ? 0 : Math.min(100, q.qPct).toFixed(1),
+          needText: q.qMissing ? 'ตั้งเป้าไม่ครบ' : (q.qGap ? fmt(q.qPer) : 'ถึงเป้าแล้ว'),
+          needColor: q.qMissing ? '#8d8d93' : (q.qGap ? '#ffffff' : GOOD),
+          gapText: q.qMissing ? '' : (q.qGap ? 'ขาด ' + fmt(q.qGap) : ''),
+          onOpen: () => this.openMon(r.code)
+        };
+      }),
       complaintTotalText: String(rep.total.complaint || 0),
       qscOnsiteText: rep.total.onsite == null ? '—' : rep.total.onsite.toFixed(2),
       qscOnlineText: rep.total.online == null ? '—' : rep.total.online.toFixed(2),
@@ -1948,10 +2029,10 @@ class Component extends DCLogic {
       qscModeLabel: s.qscMode === 'onsite' ? 'Onsite' : 'Online',
       onsiteTabBg: s.qscMode === 'onsite' ? '#636366' : 'transparent',
       onsiteTabColor: s.qscMode === 'onsite' ? '#ffffff' : '#98989f',
-      onsiteTabBorder: s.qscMode === 'onsite' ? 'rgba(10,132,255,.55)' : 'rgba(255,255,255,.14)',
+      onsiteTabBorder: s.qscMode === 'onsite' ? 'rgba(212,180,131,.55)' : 'rgba(255,255,255,.14)',
       onlineTabBg: s.qscMode === 'online' ? '#636366' : 'transparent',
       onlineTabColor: s.qscMode === 'online' ? '#ffffff' : '#98989f',
-      onlineTabBorder: s.qscMode === 'online' ? 'rgba(10,132,255,.55)' : 'rgba(255,255,255,.14)',
+      onlineTabBorder: s.qscMode === 'online' ? 'rgba(212,180,131,.55)' : 'rgba(255,255,255,.14)',
 
       monthRows: rep.rows.map(r => ({
         code: r.code,
@@ -1999,7 +2080,16 @@ class Component extends DCLogic {
       repTimeGone: (rep.days.total ? (rep.days.done / rep.days.total * 100).toFixed(1) : '0.0') + '%',
       repTimeGoneNote: '(' + rep.days.done + '/' + rep.days.total + ' วัน)',
       repAsOf: 'ข้อมูลถึงวันที่ ' + rep.asOf + ' · ' + rep.days.done + ' จาก ' + rep.days.total + ' วัน',
+      repQ: rep.total.q.q,
+      repQTimeGone: rep.total.q.qTimeGone.toFixed(1) + '%',
+      repQPer: rep.total.q.qMissing ? '–' : fmt(rep.total.q.qPer),
       repRows: rep.rows.map(r => ({
+        qTarget: r.q.qMissing ? '–' : fmt(r.q.qTarget), qDone: fmt(r.q.qDone),
+        qPct: r.q.qMissing ? '–' : r.q.qPct.toFixed(1) + '%',
+        qPctBg: r.q.qMissing ? '#ffffff' : (r.q.qPct >= r.q.qTimeGone ? '#d8efdf' : '#fbdcdc'),
+        qPctColor: r.q.qMissing ? '#5a625e' : (r.q.qPct >= r.q.qTimeGone ? '#1d6b38' : '#9a2c2c'),
+        qGap: r.q.qMissing ? '–' : fmt(r.q.qGap),
+        qPer: r.q.qMissing ? '–' : (r.q.qGap ? fmt(r.q.qPer) : 'ถึงเป้า'),
         code: r.code,
         target: fmt(r.target), mtd: fmt(r.mtd),
         mtdColor: (rep.days.total && r.pct < rep.days.done / rep.days.total * 100) ? '#c62828' : '#1d6b38',
@@ -2022,6 +2112,10 @@ class Component extends DCLogic {
         onlineColor: r.online == null ? '#1b1d2b' : (r.online >= 80 ? '#1d6b38' : '#c0443f')
       })),
       repTotal: {
+        qTarget: rep.total.q.qMissing ? '–' : fmt(rep.total.q.qTarget), qDone: fmt(rep.total.q.qDone),
+        qPct: rep.total.q.qMissing ? '–' : rep.total.q.qPct.toFixed(1) + '%',
+        qGap: rep.total.q.qMissing ? '–' : fmt(rep.total.q.qGap),
+        qPer: rep.total.q.qMissing ? '–' : fmt(rep.total.q.qPer),
         code: 'รวมทุกสาขา',
         target: fmt(rep.total.target), mtd: fmt(rep.total.mtd),
         pct: rep.total.pct.toFixed(1) + '%',
@@ -2038,7 +2132,7 @@ class Component extends DCLogic {
 
       tabEntry: () => this.setState({ tab: 'entry' }),
       tabMonth: () => { this.setState({ tab: 'month' }); this.loadMonth(m); this.loadMonthly(); },
-      navMonthColor: s.tab === 'month' ? '#3d9bff' : '#98989f',
+      navMonthColor: s.tab === 'month' ? '#e3c995' : '#98989f',
       tabHistory: () => { this.setState({ tab: 'history' }); this.loadMonth(s.histMonth); },
       tabSettings: () => this.setState({ tab: 'settings' }),
       navEntryBg: s.tab === 'entry' ? 'rgba(255,255,255,.12)' : 'transparent',
@@ -2049,20 +2143,20 @@ class Component extends DCLogic {
       navMonthOpacity: s.tab === 'month' ? 1 : 0.55,
       navHistoryOpacity: s.tab === 'history' ? 1 : 0.55,
       navSettingsOpacity: s.tab === 'settings' ? 1 : 0.55,
-      navEntryRing: s.tab === 'entry' ? '2px solid #0071e3' : '0',
-      navMonthRing: s.tab === 'month' ? '2px solid #0071e3' : '0',
-      navHistoryRing: s.tab === 'history' ? '2px solid #0071e3' : '0',
-      navSettingsRing: s.tab === 'settings' ? '2px solid #0071e3' : '0',
-      navEntryColor: s.tab === 'entry' ? '#3d9bff' : '#98989f',
-      navHistoryColor: s.tab === 'history' ? '#3d9bff' : '#98989f',
-      navSettingsColor: s.tab === 'settings' ? '#3d9bff' : '#98989f',
+      navEntryRing: s.tab === 'entry' ? '2px solid #d4b483' : '0',
+      navMonthRing: s.tab === 'month' ? '2px solid #d4b483' : '0',
+      navHistoryRing: s.tab === 'history' ? '2px solid #d4b483' : '0',
+      navSettingsRing: s.tab === 'settings' ? '2px solid #d4b483' : '0',
+      navEntryColor: s.tab === 'entry' ? '#e3c995' : '#98989f',
+      navHistoryColor: s.tab === 'history' ? '#e3c995' : '#98989f',
+      navSettingsColor: s.tab === 'settings' ? '#e3c995' : '#98989f',
 
       histTitle: MONTHS[hm] + ' ' + BE(TODAY.y),
       monthChips: MONTHS.slice(0, TODAY.m + 1).map((label, i) => ({
         label: label,
-        bg: i === hm ? 'rgba(10,132,255,.14)' : 'transparent',
-        border: i === hm ? 'rgba(10,132,255,.55)' : 'rgba(255,255,255,.14)',
-        color: i === hm ? '#3d9bff' : '#98989f',
+        bg: i === hm ? 'rgba(212,180,131,.14)' : 'transparent',
+        border: i === hm ? 'rgba(212,180,131,.55)' : 'rgba(255,255,255,.14)',
+        color: i === hm ? '#e3c995' : '#98989f',
         onPick: () => { this.setState({ histMonth: i, histDay: null }); this.loadMonth(i); }
       })),
       histSource: s.loadingMonth ? 'กำลังโหลดจากชีต…' : (remoteHist ? 'ยอดจริงจากชีต' : 'ตัวเลขตัวอย่าง'),
@@ -2070,9 +2164,9 @@ class Component extends DCLogic {
       histBranchChips: [{ code: 'ALL', label: 'ทุกสาขา' }].concat(BRANCHES.map(b => ({ code: b.code, label: b.code }))).map(c => ({
         label: c.label,
         on: hb === c.code,
-        bg: hb === c.code ? 'rgba(10,132,255,.14)' : 'transparent',
-        color: hb === c.code ? '#3d9bff' : '#98989f',
-        border: hb === c.code ? 'rgba(10,132,255,.55)' : 'rgba(255,255,255,.14)',
+        bg: hb === c.code ? 'rgba(212,180,131,.14)' : 'transparent',
+        color: hb === c.code ? '#e3c995' : '#98989f',
+        border: hb === c.code ? 'rgba(212,180,131,.55)' : 'rgba(255,255,255,.14)',
         onPick: () => this.setState({ histBranch: c.code, histDay: null })
       })),
       histHasData: histDays.length > 0,
@@ -2125,7 +2219,7 @@ class Component extends DCLogic {
         try { window.localStorage.removeItem('zone3.apiUrl'); } catch (e) {}
         this.setState({ apiUrl: '', apiState: 'idle' });
       },
-      connDot: s.apiState === 'live' ? '#30d158' : (s.apiState === 'error' ? '#ff453a' : (s.apiState === 'saved' ? '#0071e3' : '#8d8d93')),
+      connDot: s.apiState === 'live' ? '#30d158' : (s.apiState === 'error' ? '#ff453a' : (s.apiState === 'saved' ? '#d4b483' : '#8d8d93')),
       connBorder: s.apiState === 'live' ? 'rgba(48,209,88,.35)' : (s.apiState === 'error' ? 'rgba(255,69,58,.35)' : 'rgba(255,255,255,.09)'),
       connBg: s.apiState === 'live' ? 'rgba(48,209,88,.06)' : '#1c1c1e',
       connColor: s.apiState === 'live' ? '#30d158' : (s.apiState === 'error' ? '#ff453a' : '#ffffff'),
@@ -2154,9 +2248,9 @@ class Component extends DCLogic {
       railRef: el => { if (el) el.scrollLeft = Math.max(0, hm * 62 - 150); },
       targetMonthChips: MONTHS.map((label, i) => ({
         label: label,
-        bg: i === hm ? 'rgba(10,132,255,.14)' : 'transparent',
-        border: i === hm ? 'rgba(10,132,255,.55)' : 'rgba(255,255,255,.14)',
-        color: i === hm ? '#3d9bff' : '#98989f',
+        bg: i === hm ? 'rgba(212,180,131,.14)' : 'transparent',
+        border: i === hm ? 'rgba(212,180,131,.55)' : 'rgba(255,255,255,.14)',
+        color: i === hm ? '#e3c995' : '#98989f',
         onPick: () => this.setState({ histMonth: i })
       })),
       targetRows: BRANCHES.map(b => {
@@ -2165,7 +2259,7 @@ class Component extends DCLogic {
           code: b.code,
           note: v ? 'เฉลี่ย/วัน ' + fmt(v / daysIn(TODAY.y, hm)) : 'ยังไม่กำหนด',
           valueText: v ? fmt(v) : 'แตะเพื่อกรอก',
-          valueColor: v ? '#ffffff' : '#3d9bff',
+          valueColor: v ? '#ffffff' : '#e3c995',
           onEdit: () => this.setState({ sheet: { code: b.code, month: hm }, buf: v ? String(v) : '' })
         };
       }),
@@ -2209,6 +2303,6 @@ class Component extends DCLogic {
   }
 }
 </script>
-<template id="__bundler_thumbnail"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><rect width="100" height="100" fill="#000000"/><g fill="#0071e3"><rect x="32" y="56" width="10" height="18" rx="2" opacity=".35"/><rect x="45" y="44" width="10" height="30" rx="2" opacity=".6"/><rect x="58" y="32" width="10" height="42" rx="2"/></g><text x="50" y="88" fill="#e9e9ed" font-size="13" font-family="sans-serif" text-anchor="middle">Z3</text></svg></template>
+<template id="__bundler_thumbnail"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><rect width="100" height="100" fill="#000000"/><g fill="#d4b483"><rect x="32" y="56" width="10" height="18" rx="2" opacity=".35"/><rect x="45" y="44" width="10" height="30" rx="2" opacity=".6"/><rect x="58" y="32" width="10" height="42" rx="2"/></g><text x="50" y="88" fill="#e9e9ed" font-size="13" font-family="sans-serif" text-anchor="middle">Z3</text></svg></template>
 </body>
 </html>
