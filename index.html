@@ -1151,7 +1151,7 @@ const HOLIDAYS = [
   ['2026-10-23','วันปิยมหาราช'],['2026-12-05','วันพ่อแห่งชาติ'],['2026-12-07','วันหยุดชดเชยวันพ่อแห่งชาติ'],
   ['2026-12-10','วันรัฐธรรมนูญ'],['2026-12-31','วันสิ้นปี']
 ];
-const APP_VERSION = '1.10.0';
+const APP_VERSION = '1.10.1';
 // แพลนปลา Salmon — อัตราส่วนปลา (ตัว/หมื่นบาท) จากไฟล์ "แบบฟอร์มบันทึกปลา_Salmon_พยากรณ์" ม.ค.–ก.ค. 69
 // คิดแบบถ่วงน้ำหนัก (ปลารวม ÷ ยอดขายรวม) ไม่รวมวันโปร Salmon Fes 23–27 มิ.ย., 6–10 ก.ค.
 const FISH_RATIO = { ACP: 0.865, TU: 0.772, MVR: 0.847, CAY: 0.899, YCR: 0.675, SMA: 0.724, ZR: 0.826, BU: 0.793, FPR: 0.845 };
@@ -2132,7 +2132,7 @@ class Component extends DCLogic {
         const pickDate = v => { if (!v) return; const q = v.split('-'); this.setState({ fishDate: v, fishBuf: {}, stockBuf: {}, fishMsg: '' }); this.loadMonth(+q[1] - 1, false, +q[0]); };
         let filled = 0, sum = 0;
         let stkSum = 0;
-        FISH_ORDER.forEach(c => { const v = shown(c); if (v !== '') { filled++; sum += parseFloat(v) || 0; } const k = shownStk(c); if (k !== '') stkSum += parseFloat(k) || 0; });
+        BRANCHES.map(b => b.code).forEach(c => { const v = shown(c); if (v !== '') { filled++; sum += parseFloat(v) || 0; } const k = shownStk(c); if (k !== '') stkSum += parseFloat(k) || 0; });
         return {
           fishRecDate: dIso, fishRecMax: isoOf(TODAY),
           fishRecDateText: WD_SHORT[new Date(o.y, o.m, o.d).getDay()] + ' ' + dText(o) + ' ' + BE(o.y),
@@ -2141,7 +2141,7 @@ class Component extends DCLogic {
           fishRecNext: () => { const n = addDays(o, 1); if (isoOf(n) <= isoOf(TODAY)) pickDate(isoOf(n)); },
           fishRecSum: (Math.round(sum * 10) / 10).toLocaleString('en-US'), fishRecFilled: filled + '/9 สาขา',
           fishRecStkSum: (Math.round(stkSum * 10) / 10).toLocaleString('en-US'),
-          fishRecRows: FISH_ORDER.map(code => {
+          fishRecRows: BRANCHES.map(b => b.code).map(code => {
             const sl = this.val(o.y, o.m, o.d, code);
             const v = shown(code);
             const est = sl > 0 ? sl / 10000 * this.fishRatio(code).r : 0;
