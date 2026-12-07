@@ -91,7 +91,7 @@
   .seg button{flex:1;min-height:34px;border-radius:999px;border:0;cursor:pointer;font-size:14px;font-weight:600;transition:background-color .25s var(--ease),color .25s var(--ease)}
 
   .list{display:flex;flex-direction:column;border-radius:26px;background:#121214;border:.5px solid rgba(255,255,255,.09);overflow:hidden}
-  .li{position:relative;display:grid;align-items:center;gap:12px;width:100%;text-align:left;min-height:52px;padding:8px 16px;border:0;background:transparent;color:var(--tx);cursor:pointer;font-size:17px;transition:background-color .15s var(--ease)}
+  .li{position:relative;display:grid;align-items:center;gap:12px;width:100%;box-sizing:border-box;text-align:left;min-height:52px;padding:8px 16px;border:0;background:transparent;color:var(--tx);cursor:pointer;font-size:17px;transition:background-color .15s var(--ease)}
   .li::before{content:"";position:absolute;left:16px;right:0;top:0;border-top:.5px solid var(--sep)}
   .list > .li:first-child::before{display:none}
   .li:hover{background:rgba(255,255,255,.04)}
@@ -121,7 +121,7 @@
   .sheet .card,.sheet .list{background:rgba(118,118,128,.18)}
 
   .tabwrap{position:sticky;bottom:0;z-index:3;padding:8px 16px calc(12px + env(safe-area-inset-bottom));pointer-events:none}
-  .tabbar{pointer-events:auto;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:2px;padding:5px;border-radius:999px;background:rgba(30,30,32,.6);-webkit-backdrop-filter:blur(24px) saturate(180%);backdrop-filter:blur(24px) saturate(180%);border:1px solid var(--glass-edge);box-shadow:inset 0 1px 0 rgba(255,255,255,.14),0 12px 32px -6px rgba(0,0,0,.8)}
+  .tabbar{pointer-events:auto;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:2px;padding:5px;border-radius:999px;background:rgba(30,30,32,.6);-webkit-backdrop-filter:blur(24px) saturate(180%);backdrop-filter:blur(24px) saturate(180%);border:1px solid var(--glass-edge);box-shadow:inset 0 1px 0 rgba(255,255,255,.14),0 12px 32px -6px rgba(0,0,0,.8)}
   .tab{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:54px;padding:4px 0;border:0;border-radius:999px;background:transparent;cursor:pointer;transition:background-color .3s var(--ease),color .3s var(--ease),transform .35s var(--spring)}
   .tab:active{transform:scale(.92)}
   .tab .ico{width:23px;height:23px}
@@ -711,6 +711,148 @@
     </div>
   </sc-if>
 
+  <sc-if value="{{ isFish }}" hint-placeholder-val="{{ false }}">
+    <div class="screen" style="padding-bottom:12px">
+      <div style="padding-top:8px">
+        <h1 class="h1">แพลนปลา Salmon</h1>
+        <div class="meta" style="margin-top:4px">พยากรณ์จากยอดขายย้อนหลังของแต่ละสาขา</div>
+      </div>
+      <div class="seg" style="margin-top:16px">
+        <sc-for list="{{ fishViewOpts }}" as="o" hint-placeholder-count="2">
+          <button onClick="{{ o.onPick }}" style="background:{{ o.bg }};color:{{ o.color }}">{{ o.label }}</button>
+        </sc-for>
+      </div>
+
+      <sc-if value="{{ fishRecView }}" hint-placeholder-val="{{ false }}">
+        <div class="card" style="margin-top:12px;padding:14px 16px">
+          <div class="lbl">วันที่ใช้ปลา</div>
+          <div style="margin-top:8px;display:flex;align-items:center;gap:6px">
+            <button class="icon-btn" onClick="{{ fishRecPrev }}" aria-label="วันก่อนหน้า"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" style="width:18px;height:18px"><path d="m15 18-6-6 6-6"/></svg></button>
+            <label class="glass" style="position:relative;flex:1;display:flex;align-items:center;justify-content:center;min-height:44px;border-radius:999px;cursor:pointer">
+              <span class="tab-num" style="font-size:15px;font-weight:600">{{ fishRecDateText }}</span>
+              <input type="date" value="{{ fishRecDate }}" max="{{ fishRecMax }}" onChange="{{ setFishRecDate }}" aria-label="เลือกวันที่ใช้ปลา" style="position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;border:0;padding:0">
+            </label>
+            <button class="icon-btn" onClick="{{ fishRecNext }}" aria-label="วันถัดไป"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" style="width:18px;height:18px"><path d="m9 18 6-6-6-6"/></svg></button>
+          </div>
+          <div class="fine" style="margin-top:10px;display:flex;justify-content:space-between"><span>กรอกแล้ว {{ fishRecFilled }}</span><span>รวม <span class="num" style="color:#ffffff;font-weight:600">{{ fishRecSum }}</span> ตัว</span></div>
+        </div>
+        <div class="list" style="margin-top:12px">
+          <sc-for list="{{ fishRecRows }}" as="r" hint-placeholder-count="9">
+            <label class="li" style="grid-template-columns:minmax(0,1fr) 92px;cursor:text;padding:10px 16px">
+              <span style="display:flex;flex-direction:column;min-width:0">
+                <span><span class="code">{{ r.code }}</span> <span class="fine">{{ r.name }}</span></span>
+                <span class="fine" style="font-size:11.5px">{{ r.hint }} <span style="color:#30d158">{{ r.savedMark }}</span></span>
+              </span>
+              <span style="position:relative;display:block;min-width:0">
+                <input class="field num" type="text" inputmode="decimal" value="{{ r.value }}" onChange="{{ r.onInput }}" placeholder="–" aria-label="ปลาที่ใช้ {{ r.code }} (ตัว)" style="min-height:44px;padding:0 34px 0 12px;text-align:right;font-size:18px;font-weight:600">
+                <span class="fine" style="position:absolute;right:10px;top:50%;transform:translateY(-50%);pointer-events:none">ตัว</span>
+              </span>
+            </label>
+          </sc-for>
+        </div>
+        <button class="btn btn-primary" style="width:100%;margin-top:14px" onClick="{{ fishSave }}">{{ fishSaveLabel }}</button>
+        <sc-if value="{{ fishMsgShow }}" hint-placeholder-val="{{ false }}">
+          <div role="status" class="meta" style="margin-top:10px;text-align:center">{{ fishMsg }}</div>
+        </sc-if>
+        <div class="fine" style="margin-top:10px;line-height:1.6">กรอกเป็นจำนวนตัว ใส่ทศนิยมได้ เช่น 12.5 · เว้นว่างสาขาที่ยังไม่มีข้อมูล · เมื่อบันทึกครบ 14 วันขึ้นไป แพลนปลาจะใช้อัตราส่วนจากข้อมูลจริงล่าสุด 120 วันแทนค่าตั้งต้นอัตโนมัติ</div>
+      </sc-if>
+
+      <sc-if value="{{ fishPlanView }}" hint-placeholder-val="{{ true }}">
+
+      <div class="card" style="margin-top:16px;padding:14px 16px 16px">
+        <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px">
+          <label class="lbl" style="display:block">ตั้งแต่วันที่
+            <input class="field tab-num" type="date" value="{{ fishFrom }}" onChange="{{ setFishFrom }}" style="margin-top:6px;font-size:15px;padding:0 12px">
+          </label>
+          <label class="lbl" style="display:block">ถึงวันที่
+            <input class="field tab-num" type="date" value="{{ fishTo }}" min="{{ fishFrom }}" onChange="{{ setFishTo }}" style="margin-top:6px;font-size:15px;padding:0 12px">
+          </label>
+        </div>
+        <div class="chips" style="margin-top:12px">
+          <sc-for list="{{ fishPresets }}" as="p" hint-placeholder-count="2">
+            <button class="chip" onClick="{{ p.onPick }}" style="min-height:32px;padding:0 12px;font-size:13px;border-color:rgba(255,255,255,.14);background:transparent;color:#d1d1d6">{{ p.label }}</button>
+          </sc-for>
+        </div>
+        <div style="margin-top:14px;display:flex;align-items:center;justify-content:space-between;gap:8px">
+          <span class="lbl">เผื่อสต็อก</span>
+          <div class="seg" style="padding:3px">
+            <sc-for list="{{ fishSafetyOpts }}" as="o" hint-placeholder-count="3">
+              <button onClick="{{ o.onPick }}" style="flex:none;min-height:32px;padding:0 14px;font-size:13px;background:{{ o.bg }};color:{{ o.color }}">{{ o.label }}</button>
+            </sc-for>
+          </div>
+        </div>
+      </div>
+
+      <div class="card hero" style="margin-top:12px;padding:16px 18px">
+        <div class="lbl">รวมทั้งโซน · {{ fishRangeText }}</div>
+        <div style="display:flex;align-items:baseline;gap:8px;margin-top:4px">
+          <span class="num big" style="font-size:44px">{{ fishTotal }}</span><span class="meta">ตัว</span>
+          <span class="meta" style="margin-left:auto">หัวปลา <span class="num" style="color:#ffffff;font-weight:600">{{ fishHeadsTotal }}</span> หัว</span>
+        </div>
+        <sc-if value="{{ fishWarn }}" hint-placeholder-val="{{ false }}">
+          <div class="fine" style="margin-top:6px;color:#ff9f0a">{{ fishWarnText }}</div>
+        </sc-if>
+      </div>
+
+      <div class="sec">
+        <div>
+          <h2 class="h2">รายสาขา</h2>
+          <div class="fine" style="margin-top:2px">แตะสาขาเพื่อดูรายวัน · แตะสถานะเพื่อเปลี่ยน ส่ง / งด / นับ Stock</div>
+        </div>
+      </div>
+      <div class="list">
+        <sc-for list="{{ fishRows }}" as="b" hint-placeholder-count="9">
+          <div style="position:relative">
+            <button class="li" onClick="{{ b.onToggle }}" aria-expanded="{{ b.expanded }}" style="grid-template-columns:44px minmax(0,1fr) auto 18px;padding:10px 16px">
+              <span class="code">{{ b.code }}</span>
+              <span class="fine" style="font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ b.name }}</span>
+              <span style="display:flex;flex-direction:column;align-items:flex-end">
+                <span class="num" style="font-size:17px;font-weight:600">{{ b.totalText }}</span>
+                <span class="fine" style="font-size:11.5px">{{ b.headsText }}</span>
+              </span>
+              <span style="display:flex;color:#8d8d93;transform:rotate({{ b.rot }});transition:transform .3s cubic-bezier(.22,1,.36,1)"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" style="width:16px;height:16px"><path d="m6 9 6 6 6-6"/></svg></span>
+            </button>
+            <sc-if value="{{ b.open }}" hint-placeholder-val="{{ false }}">
+              <div style="padding:2px 12px 12px;display:flex;flex-direction:column;gap:6px">
+                <sc-for list="{{ b.days }}" as="d" hint-placeholder-count="6">
+                  <div style="display:grid;grid-template-columns:64px minmax(0,1fr) 62px 66px;align-items:center;gap:8px;padding:6px 8px;border-radius:14px;background:rgba(118,118,128,.12)">
+                    <span style="display:flex;flex-direction:column">
+                      <span class="tab-num" style="font-size:14px;font-weight:600">{{ d.dateText }}</span>
+                      <span class="fine num" style="font-size:11px">{{ d.salesText }}</span>
+                    </span>
+                    <button onClick="{{ d.onCycle }}" style="justify-self:start;min-height:32px;padding:0 12px;border-radius:999px;border:1px solid {{ d.stBorder }};background:{{ d.stBg }};color:{{ d.stColor }};font-size:12.5px;font-weight:600;cursor:pointer;white-space:nowrap">{{ d.status }}</button>
+                    <span class="num" style="text-align:right;font-size:16px;font-weight:600;color:{{ d.qtyColor }}">{{ d.qtyText }}</span>
+                    <button onClick="{{ d.onHead }}" disabled="{{ d.headDisabled }}" style="min-height:32px;padding:0 8px;border-radius:999px;border:1px solid {{ d.headBorder }};background:{{ d.headBg }};color:{{ d.headColor }};font-size:12px;font-weight:600;cursor:pointer;white-space:nowrap">{{ d.headText }}</button>
+                  </div>
+                </sc-for>
+                <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;padding:4px 4px 0">
+                  <span class="fine">ตัว/หมื่นบาท <span class="num" style="color:#d1d1d6">{{ b.ratioText }}</span> · หัวปลาครั้งละ</span>
+                  <span style="display:flex;align-items:center;gap:6px">
+                    <button class="icon-btn" onClick="{{ b.headMinus }}" aria-label="ลดจำนวนหัวปลา" style="width:34px;height:34px">−</button>
+                    <span class="num" style="min-width:22px;text-align:center;font-weight:600">{{ b.headQty }}</span>
+                    <button class="icon-btn" onClick="{{ b.headPlus }}" aria-label="เพิ่มจำนวนหัวปลา" style="width:34px;height:34px">+</button>
+                  </span>
+                </div>
+              </div>
+            </sc-if>
+          </div>
+        </sc-for>
+      </div>
+
+      <div class="fine" style="margin-top:10px;line-height:1.6">วิธีคิด: ยอดขายคาดการณ์ = เฉลี่ยวันเดียวกันของสัปดาห์ 4 ครั้งล่าสุด (วันหยุดนักขัตฤกษ์ใช้เฉลี่ยเสาร์-อาทิตย์) × อัตราส่วนปลา/หมื่นบาทของสาขา · วันที่ส่งปลาครอบคลุมถึงวันก่อนรอบส่งถัดไป · ปัดขึ้นทีละ 4 ตัว · สถานะที่แตะเปลี่ยนจะจำเป็นค่าประจำวันนั้นของสัปดาห์</div>
+
+      <div style="display:grid;grid-template-columns:1fr 1.5fr;gap:8px;margin-top:16px">
+        <button class="btn btn-ghost" onClick="{{ fishCopy }}"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" style="width:18px;height:18px"><rect width="14" height="14" x="8" y="8" rx="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>{{ fishCopyLabel }}</button>
+        <button class="btn btn-primary" onClick="{{ fishShare }}"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" style="width:18px;height:18px"><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><path d="m16 6-4-4-4 4"/><path d="M12 2v13"/></svg>ส่งไปที่ LINE</button>
+      </div>
+      <button class="btn-link" onClick="{{ fishTogglePreview }}" style="margin:10px auto 0;display:block">{{ fishPreviewLabel }}</button>
+      <sc-if value="{{ fishPreviewOpen }}" hint-placeholder-val="{{ false }}">
+        <div class="card" style="margin-top:8px;padding:14px 16px;white-space:pre-wrap;font-size:13.5px;line-height:1.6;color:#d1d1d6">{{ fishText }}</div>
+      </sc-if>
+      </sc-if>
+    </div>
+  </sc-if>
+
   <sc-if value="{{ showTabBar }}" hint-placeholder-val="{{ true }}">
     <div class="tabwrap"><nav class="tabbar" aria-label="เมนูหลัก">
       <button class="tab" onClick="{{ tabEntry }}" style="color:{{ navEntryColor }};background:{{ navEntryBg }}">
@@ -721,6 +863,9 @@
       </button>
       <button class="tab" onClick="{{ tabHistory }}" style="color:{{ navHistoryColor }};background:{{ navHistoryBg }}">
         <svg class="ico" viewBox="0 0 24 24" aria-hidden="true" style="width:22px;height:22px"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l4 2"/></svg><span>ย้อนหลัง</span>
+      </button>
+      <button class="tab" onClick="{{ tabFish }}" style="color:{{ navFishColor }};background:{{ navFishBg }}">
+        <svg class="ico" viewBox="0 0 24 24" aria-hidden="true" style="width:23px;height:23px"><path d="M6.5 12c.94-3.46 4.94-6 8.5-6 3.56 0 6.06 2.54 7 6-.94 3.47-3.44 6-7 6s-7.56-2.53-8.5-6Z"/><path d="M18 12v.5"/><path d="M16 17.93a9.77 9.77 0 0 1 0-11.86"/><path d="M7 10.67C7 8 5.58 5.97 2.73 5.5c-1 1.5-1 5 .23 6.5-1.24 1.5-1.24 5-.23 6.5C5.58 18.03 7 16 7 13.33"/></svg><span>แพลนปลา</span>
       </button>
       <button class="tab" onClick="{{ tabSettings }}" style="color:{{ navSettingsColor }};background:{{ navSettingsBg }}">
         <svg class="ico" viewBox="0 0 24 24" aria-hidden="true" style="width:22px;height:22px"><path d="M21 4h-7"/><path d="M10 4H3"/><path d="M21 12h-9"/><path d="M8 12H3"/><path d="M21 20h-5"/><path d="M12 20H3"/><path d="M14 2v4"/><path d="M8 10v4"/><path d="M16 18v4"/></svg><span>ตั้งค่า</span>
@@ -1003,7 +1148,18 @@ const HOLIDAYS = [
   ['2026-10-23','วันปิยมหาราช'],['2026-12-05','วันพ่อแห่งชาติ'],['2026-12-07','วันหยุดชดเชยวันพ่อแห่งชาติ'],
   ['2026-12-10','วันรัฐธรรมนูญ'],['2026-12-31','วันสิ้นปี']
 ];
-const APP_VERSION = '1.9.6';
+const APP_VERSION = '1.9.8';
+// แพลนปลา Salmon — อัตราส่วนปลา (ตัว/หมื่นบาท) จากไฟล์ "แบบฟอร์มบันทึกปลา_Salmon_พยากรณ์" ม.ค.–ก.ค. 69
+// คิดแบบถ่วงน้ำหนัก (ปลารวม ÷ ยอดขายรวม) ไม่รวมวันโปร Salmon Fes 23–27 มิ.ย., 6–10 ก.ค.
+const FISH_RATIO = { ACP: 0.865, TU: 0.772, MVR: 0.847, CAY: 0.899, YCR: 0.675, SMA: 0.724, ZR: 0.826, BU: 0.793, FPR: 0.845 };
+const FISH_ORDER = ['MVR', 'YCR', 'FPR', 'SMA', 'BU', 'ZR', 'TU', 'CAY', 'ACP'];
+const FISH_NAME = { MVR: 'มาร์เก็ตวิลเลจ รังสิต', YCR: 'ยิ่งเจริญ', FPR: 'ฟิวเจอร์พาร์ครังสิต', SMA: 'สายไหม', BU: 'ม.กรุงเทพ', ZR: 'เซียร์รังสิต', TU: 'ม.ธรรมศาสตร์', CAY: 'เซ็นทรัลอยุธยา', ACP: 'อยุธยาซิตี้พาร์ค' };
+// ค่าเริ่มต้นรายวันของสัปดาห์ (0=อา … 6=ส) จากแพลนตัวอย่าง — แตะเปลี่ยนในแอปแล้วจะจำค่าใหม่
+const FISH_SKIP = { MVR: { 1: 'งด', 3: 'นับ Stock YAS' }, YCR: { 1: 'งด', 2: 'งด' }, FPR: { 3: 'นับ Stock YAS' }, SMA: { 1: 'งด', 2: 'งด' },
+  BU: { 3: 'นับ Stock YAS', 4: 'งด' }, ZR: {}, TU: { 3: 'นับ Stock YAS' }, CAY: { 3: 'คลังงดส่งแห้ง/ปลา' }, ACP: { 3: 'คลังงดส่งแห้ง/ปลา' } };
+const FISH_HEADS = { MVR: [5, [2, 4, 6]], YCR: [5, [3, 5]], FPR: [10, [1, 5]], SMA: [3, [3, 5]], BU: [4, [2]], ZR: [5, [1, 3, 5]], TU: [5, [2, 6]], CAY: [5, [1, 5]], ACP: [5, [1, 5]] };
+const FISH_STATUS = ['ส่ง', 'งด', 'นับ Stock YAS', 'คลังงดส่งแห้ง/ปลา'];
+const WD_SHORT = ['อา.', 'จ.', 'อ.', 'พ.', 'พฤ.', 'ศ.', 'ส.'];
 const NOW = new Date();
 const TODAY = { y: NOW.getFullYear(), m: NOW.getMonth(), d: NOW.getDate() };
 const IDX = new WeakMap();
@@ -1055,7 +1211,9 @@ class Component extends DCLogic {
     reportOpen: false,
     pdfBusy: false,
     pdfUrl: '',
-    photos: {},               // { 'YYYY-M': { 'YYYY-MM-DD': ['ACP', …] } } สาขาที่มีรูปใน Drive แล้ว
+    photos: {},
+    fishView: 'plan', fishDate: null, fishBuf: {}, fishData: {}, fishSaving: false, fishMsg: '',
+    fishFrom: null, fishTo: null, fishSafety: 0.1, fishOpen: null, fishCfg: null, fishPreview: false, fishCopied: false,               // { 'YYYY-M': { 'YYYY-MM-DD': ['ACP', …] } } สาขาที่มีรูปใน Drive แล้ว
     acc: null,
     op: null,
     histBranch: 'ALL',
@@ -1246,7 +1404,9 @@ class Component extends DCLogic {
       const photos = Object.assign({}, st.photos);
       if (r.ok && r.days) remote[k] = r.days;
       if (r.ok && r.photos) photos[k] = r.photos;
-      return { remote: remote, photos: photos, loadingMonth: false };
+      const fishData = Object.assign({}, st.fishData);
+      if (r.ok && r.fish) Object.keys(r.fish).forEach(d => { fishData[d] = Object.assign({}, fishData[d], r.fish[d]); });
+      return { remote: remote, photos: photos, fishData: fishData, loadingMonth: false };
     });
   }
 
@@ -1735,6 +1895,118 @@ class Component extends DCLogic {
     return { pos: pos, cat: cat, saved: saved, day: pos + cat };
   }
 
+  /* ---------- แพลนปลา ---------- */
+  // อัตราส่วนปลา/หมื่นบาท: ใช้ข้อมูลที่บันทึกในแอป 120 วันล่าสุด (ถ่วงน้ำหนัก) เมื่อมีอย่างน้อย 14 วัน ไม่งั้นใช้ค่าตั้งต้นจากไฟล์
+  fishRatio(code) {
+    let fs = 0, ss = 0, n = 0;
+    Object.keys(this.state.fishData).forEach(k => {
+      const f = this.state.fishData[k][code];
+      if (f == null) return;
+      const p = k.split('-'), o = { y: +p[0], m: +p[1] - 1, d: +p[2] };
+      if (k >= isoOf(TODAY) || k < isoOf(addDays(TODAY, -120))) return;
+      const sl = this.val(o.y, o.m, o.d, code);
+      if (!(sl > 0)) return;
+      fs += f; ss += sl; n++;
+    });
+    return n >= 14 && ss > 0 ? { r: fs / ss * 10000, n: n, live: true } : { r: FISH_RATIO[code], n: n, live: false };
+  }
+
+  fishCfg() {
+    if (this.state.fishCfg) return this.state.fishCfg;
+    let saved = null;
+    try { saved = JSON.parse(window.localStorage.getItem('zone3.fishCfg') || 'null'); } catch (e) {}
+    const cfg = {};
+    FISH_ORDER.forEach(c => {
+      const st = {}; for (let w = 0; w < 7; w++) st[w] = w === 0 ? 'งด' : (FISH_SKIP[c][w] || 'ส่ง');
+      const hd = {}; for (let w = 0; w < 7; w++) hd[w] = FISH_HEADS[c][1].indexOf(w) >= 0;
+      cfg[c] = { st: st, hd: hd, hq: FISH_HEADS[c][0] };
+      if (saved && saved[c]) Object.assign(cfg[c], saved[c]);
+    });
+    return cfg;
+  }
+
+  saveFishCfg(cfg) {
+    try { window.localStorage.setItem('zone3.fishCfg', JSON.stringify(cfg)); } catch (e) {}
+    this.setState({ fishCfg: cfg });
+  }
+
+  // ยอดขายคาดการณ์ของสาขาในวันหนึ่ง: เฉลี่ยวันเดียวกันของสัปดาห์ 4 ครั้งล่าสุดก่อนวันนี้ที่มียอด
+  // วันหยุดนักขัตฤกษ์ใช้เฉลี่ยเสาร์-อาทิตย์/วันหยุด 4 วันล่าสุด
+  fishSales(code, o) {
+    const hol = this.dayType(o.y, o.m, o.d).kind === 'holiday';
+    const wd = new Date(o.y, o.m, o.d).getDay();
+    const vals = [];
+    for (let i = 1; i <= 70 && vals.length < 4; i++) {
+      const p = addDays(TODAY, -i);
+      const pw = new Date(p.y, p.m, p.d).getDay();
+      const ok = hol ? this.dayType(p.y, p.m, p.d).kind !== 'weekday' : pw === wd;
+      if (!ok) continue;
+      const v = this.val(p.y, p.m, p.d, code);
+      if (v > 0) vals.push(v);
+    }
+    return vals.length ? vals.reduce((a, b) => a + b, 0) / vals.length : 0;
+  }
+
+  fishRange() {
+    const nextMon = (() => { const t = new Date(TODAY.y, TODAY.m, TODAY.d); const add = ((8 - t.getDay()) % 7) || 7; return addDays(TODAY, add); })();
+    const parse = v => { const p = v.split('-'); return { y: +p[0], m: +p[1] - 1, d: +p[2] }; };
+    const a = this.state.fishFrom ? parse(this.state.fishFrom) : nextMon;
+    let b = this.state.fishTo ? parse(this.state.fishTo) : addDays(nextMon, 5);
+    if (isoOf(b) < isoOf(a)) b = a;
+    const days = [];
+    for (let o = a; isoOf(o) <= isoOf(b) && days.length < 31; o = addDays(o, 1)) days.push(o);
+    return { a: a, b: b, days: days, nextMon: nextMon };
+  }
+
+  fishPlan() {
+    const cfg = this.fishCfg();
+    const R = this.fishRange();
+    const safety = this.state.fishSafety;
+    let missing = 0;
+    const branches = FISH_ORDER.map(code => {
+      const c = cfg[code];
+      const status = o => c.st[new Date(o.y, o.m, o.d).getDay()];
+      const ratio = this.fishRatio(code).r;
+      const use = o => { const sl = this.fishSales(code, o); if (!sl) missing++; return { sales: sl, fish: sl / 10000 * ratio }; };
+      let cum = 0, prevC = 0, total = 0, heads = 0;
+      const days = R.days.map(o => {
+        const st = status(o);
+        const u = use(o);
+        let qty = null, head = 0;
+        if (st === 'ส่ง') {
+          // ครอบคลุมวันนี้ถึงวันก่อนรอบส่งถัดไป (มองต่อเลยช่วงที่เลือกได้ถึง 7 วัน)
+          let cover = u.fish;
+          for (let k = 1; k <= 7; k++) { const n = addDays(o, k); if (status(n) === 'ส่ง') break; cover += use(n).fish; }
+          cum += cover * (1 + safety);
+          const C = Math.ceil(cum / 4 - 1e-9) * 4;
+          qty = C - prevC; prevC = C; total += qty;
+          if (c.hd[new Date(o.y, o.m, o.d).getDay()]) { head = c.hq; heads += head; }
+        }
+        return { o: o, st: st, sales: u.sales, qty: qty, head: head };
+      });
+      return { code: code, days: days, total: total, heads: heads };
+    });
+    return { R: R, branches: branches, total: branches.reduce((a, b) => a + b.total, 0), heads: branches.reduce((a, b) => a + b.heads, 0), missing: missing };
+  }
+
+  fishText(plan) {
+    const yy = o => String(BE(o.y)).slice(-2);
+    const dm = o => o.d + '/' + (o.m + 1) + '/' + yy(o);
+    const a = plan.R.a, b = plan.R.b;
+    const range = a.m === b.m && a.y === b.y ? a.d + '-' + b.d + '/' + (a.m + 1) + '/' + yy(a) : a.d + '/' + (a.m + 1) + '-' + dm(b);
+    const out = ['ZONE 3️⃣🥂', 'แพลนปลารอบวันที่ : ' + range];
+    plan.branches.forEach(br => {
+      out.push('', '🚩สาขา : ' + FISH_NAME[br.code], 'แพลนปลาเข้าสาขาดังนี้');
+      br.days.forEach(d => {
+        const wd = WD_SHORT[new Date(d.o.y, d.o.m, d.o.d).getDay()];
+        out.push('🎣' + wd + dm(d.o) + ' = ' + (d.st === 'ส่ง' ? d.qty + ' ตัว' : d.st));
+        if (d.head) out.push('หัวปลาตัดตรง = ' + d.head + ' หัว');
+      });
+      out.push('รวมแพลนปลาทั้งหมด = ' + br.total + ' ตัว', 'รวมหัวปลาตัดตรงทั้งหมด = ' + br.heads + ' หัว');
+    });
+    return out.join('\n');
+  }
+
   renderVals() {
     const s = this.state;
     const ed = s.entryDate, edIso = isoOf(ed), isToday = edIso === isoOf(TODAY);
@@ -1809,6 +2081,10 @@ class Component extends DCLogic {
     const dType = dayOpen ? this.dayType(TODAY.y, hm, s.histDay) : dt;
 
     const sheet = s.sheet;
+    const fp = s.tab === 'fish' ? this.fishPlan() : null;
+    const fishTextStr = fp ? this.fishText(fp) : '';
+    const STC = { 'ส่ง': ['rgba(48,209,88,.14)', 'rgba(48,209,88,.35)', '#30d158'], 'งด': ['rgba(118,118,128,.18)', 'rgba(255,255,255,.12)', '#98989f'],
+      'นับ Stock YAS': ['rgba(100,210,255,.12)', 'rgba(100,210,255,.35)', '#64d2ff'], 'คลังงดส่งแห้ง/ปลา': ['rgba(255,159,10,.12)', 'rgba(255,159,10,.35)', '#ff9f0a'] };
 
     return {
       isBranches: s.tab === 'entry' && s.screen === 'branches',
@@ -1816,6 +2092,127 @@ class Component extends DCLogic {
       isSummary: s.tab === 'entry' && s.screen === 'summary',
       isHistory: s.tab === 'history',
       isSettings: s.tab === 'settings',
+      isFish: s.tab === 'fish',
+      fishPlanView: s.fishView === 'plan',
+      fishRecView: s.fishView === 'rec',
+      fishViewOpts: [['plan', 'แพลนปลา'], ['rec', 'บันทึกปลาที่ใช้']].map(v => ({ label: v[1], onPick: () => this.setState({ fishView: v[0], fishMsg: '' }),
+        bg: s.fishView === v[0] ? '#636366' : 'transparent', color: s.fishView === v[0] ? '#ffffff' : '#98989f' })),
+      ...(() => {
+        const dIso = s.fishDate || isoOf(addDays(TODAY, -1));
+        const saved = s.fishData[dIso] || {};
+        const p = dIso.split('-'), o = { y: +p[0], m: +p[1] - 1, d: +p[2] };
+        const shown = code => s.fishBuf[code] != null ? s.fishBuf[code] : (saved[code] == null ? '' : String(saved[code]));
+        const pickDate = v => { if (!v) return; const q = v.split('-'); this.setState({ fishDate: v, fishBuf: {}, fishMsg: '' }); this.loadMonth(+q[1] - 1, false, +q[0]); };
+        let filled = 0, sum = 0;
+        FISH_ORDER.forEach(c => { const v = shown(c); if (v !== '') { filled++; sum += parseFloat(v) || 0; } });
+        return {
+          fishRecDate: dIso, fishRecMax: isoOf(TODAY),
+          fishRecDateText: WD_SHORT[new Date(o.y, o.m, o.d).getDay()] + ' ' + dText(o) + ' ' + BE(o.y),
+          setFishRecDate: ev => pickDate(ev.target.value),
+          fishRecPrev: () => pickDate(isoOf(addDays(o, -1))),
+          fishRecNext: () => { const n = addDays(o, 1); if (isoOf(n) <= isoOf(TODAY)) pickDate(isoOf(n)); },
+          fishRecSum: (Math.round(sum * 10) / 10).toLocaleString('en-US'), fishRecFilled: filled + '/9 สาขา',
+          fishRecRows: FISH_ORDER.map(code => {
+            const sl = this.val(o.y, o.m, o.d, code);
+            const v = shown(code);
+            const est = sl > 0 ? sl / 10000 * this.fishRatio(code).r : 0;
+            return {
+              code: code, name: FISH_NAME[code], value: v,
+              hint: sl > 0 ? 'ยอดขาย ' + fmt(sl) + ' · ควรใช้ ~' + est.toFixed(1) + ' ตัว' : 'ยังไม่มียอดขายวันนี้',
+              savedMark: saved[code] != null && s.fishBuf[code] == null ? 'บันทึกแล้ว' : '',
+              onInput: ev => { const x = ev.target.value.replace(/[^0-9.]/g, ''); this.setState({ fishBuf: Object.assign({}, this.state.fishBuf, { [code]: x }), fishMsg: '' }); }
+            };
+          }),
+          fishSaveLabel: s.fishSaving ? 'กำลังบันทึก…' : (this.connected ? 'บันทึกลง Google Sheet' : 'บันทึก (ยังไม่เชื่อมชีต)'),
+          fishMsg: s.fishMsg, fishMsgShow: !!s.fishMsg,
+          fishSave: async () => {
+            if (this.state.fishSaving) return;
+            const buf = this.state.fishBuf;
+            const codes = Object.keys(buf);
+            if (!codes.length) { this.setState({ fishMsg: 'ยังไม่มีตัวเลขที่แก้ไข' }); return; }
+            const rows = codes.map(c => ({ code: c, fish: buf[c] === '' ? null : Math.round(parseFloat(buf[c]) * 10) / 10 }));
+            if (rows.some(r => r.fish != null && !(r.fish >= 0 && r.fish < 1000))) { this.setState({ fishMsg: 'ตัวเลขไม่ถูกต้อง กรอกเป็นจำนวนตัว เช่น 12 หรือ 12.5' }); return; }
+            const local = () => { const fd = Object.assign({}, this.state.fishData); const day = Object.assign({}, fd[dIso]);
+              rows.forEach(r => { if (r.fish == null) delete day[r.code]; else day[r.code] = r.fish; }); fd[dIso] = day; return fd; };
+            if (!this.connected) { this.setState({ fishData: local(), fishBuf: {}, fishMsg: 'เก็บไว้ในเครื่องแล้ว · เชื่อมชีตที่แท็บ ตั้งค่า เพื่อบันทึกลง Google Sheet' }); return; }
+            this.setState({ fishSaving: true, fishMsg: '' });
+            const r = await this.api('saveFish', { date: dIso, rows: rows });
+            if (r.ok) this.setState({ fishSaving: false, fishData: local(), fishBuf: {}, fishMsg: 'บันทึกลงชีต “บันทึกยอดใช้ปลา” แล้ว · ' + dText(o) });
+            else this.setState({ fishSaving: false, fishMsg: 'บันทึกไม่สำเร็จ: ' + (r.error || 'เชื่อมต่อไม่ได้') + ' · ถ้าเพิ่งอัปเดต Code.gs ให้ Deploy เวอร์ชันใหม่' });
+          }
+        };
+      })(),
+      ...(() => {
+        if (!fp) return { fishRows: [], fishText: '', fishTotal: '0', fishHeadsTotal: '0', fishRangeText: '', fishWarn: false };
+        const cfg = this.fishCfg();
+        const yy = o => String(BE(o.y)).slice(-2);
+        const nm = fp.R.nextMon;
+        const thisMon = (() => { const t = new Date(TODAY.y, TODAY.m, TODAY.d); const back = (t.getDay() + 6) % 7; return addDays(TODAY, -back); })();
+        const setRange = (a, b) => this.setState({ fishFrom: isoOf(a), fishTo: isoOf(b) });
+        return {
+          fishFrom: isoOf(fp.R.a), fishTo: isoOf(fp.R.b),
+          setFishFrom: ev => { const v = ev.target.value; if (!v) return; this.setState({ fishFrom: v, fishTo: (s.fishTo && s.fishTo >= v) ? s.fishTo : v }); },
+          setFishTo: ev => { const v = ev.target.value; if (v) this.setState({ fishTo: v }); },
+          fishPresets: [
+            { label: 'สัปดาห์นี้ จ.–ส.', onPick: () => setRange(thisMon, addDays(thisMon, 5)) },
+            { label: 'สัปดาห์หน้า จ.–ส.', onPick: () => setRange(nm, addDays(nm, 5)) },
+            { label: 'พรุ่งนี้ 3 วัน', onPick: () => setRange(addDays(TODAY, 1), addDays(TODAY, 3)) }
+          ],
+          fishSafetyOpts: [0, 0.1, 0.15].map(v => ({ label: Math.round(v * 100) + '%', onPick: () => this.setState({ fishSafety: v }),
+            bg: s.fishSafety === v ? '#636366' : 'transparent', color: s.fishSafety === v ? '#ffffff' : '#98989f' })),
+          fishRangeText: dText(fp.R.a) + ' – ' + dText(fp.R.b) + ' ' + BE(fp.R.b.y) + ' · ' + fp.R.days.length + ' วัน',
+          fishTotal: fmt(fp.total), fishHeadsTotal: fmt(fp.heads),
+          fishWarn: fp.missing > 0,
+          fishWarnText: 'บางวันยังไม่มียอดขายย้อนหลังให้คำนวณ (นับเป็น 0) · กดอัปเดตยอดล่าสุดด้านบน',
+          fishRows: fp.branches.map(br => {
+            const open = s.fishOpen === br.code;
+            const c = cfg[br.code];
+            const upd = fn => { const nc = JSON.parse(JSON.stringify(cfg)); fn(nc[br.code]); this.saveFishCfg(nc); };
+            return {
+              code: br.code, name: FISH_NAME[br.code],
+              totalText: br.total + ' ตัว', headsText: br.heads ? 'หัวปลา ' + br.heads + ' หัว' : 'ไม่มีหัวปลา',
+              open: open, expanded: open ? 'true' : 'false', rot: open ? '180deg' : '0deg',
+              onToggle: () => this.setState({ fishOpen: open ? null : br.code }),
+              ratioText: (() => { const q = this.fishRatio(br.code); return q.r.toFixed(3) + (q.live ? ' (จากที่บันทึก ' + q.n + ' วัน)' : ' (ค่าตั้งต้น)'); })(), headQty: c.hq,
+              headMinus: () => upd(x => { x.hq = Math.max(0, x.hq - 1); }),
+              headPlus: () => upd(x => { x.hq = x.hq + 1; }),
+              days: br.days.map(d => {
+                const wd = new Date(d.o.y, d.o.m, d.o.d).getDay();
+                const col = STC[d.st];
+                const send = d.st === 'ส่ง';
+                return {
+                  dateText: WD_SHORT[wd] + ' ' + d.o.d + '/' + (d.o.m + 1),
+                  salesText: d.sales ? 'คาด ' + fmt(d.sales / 1000) + 'k' : 'ไม่มียอด',
+                  status: d.st, stBg: col[0], stBorder: col[1], stColor: col[2],
+                  onCycle: () => upd(x => { x.st[wd] = FISH_STATUS[(FISH_STATUS.indexOf(x.st[wd]) + 1) % FISH_STATUS.length]; }),
+                  qtyText: send ? d.qty + ' ตัว' : '–', qtyColor: send ? '#ffffff' : '#636366',
+                  headText: send ? (c.hd[wd] ? 'หัว ' + c.hq : '+ หัว') : '',
+                  headDisabled: !send,
+                  headBg: send && c.hd[wd] ? 'rgba(212,180,131,.16)' : 'transparent',
+                  headBorder: send ? (c.hd[wd] ? 'rgba(212,180,131,.5)' : 'rgba(255,255,255,.12)') : 'transparent',
+                  headColor: send && c.hd[wd] ? '#e3c995' : '#8d8d93',
+                  onHead: () => { if (send) upd(x => { x.hd[wd] = !x.hd[wd]; }); }
+                };
+              })
+            };
+          }),
+          fishText: fishTextStr,
+          fishPreviewOpen: !!s.fishPreview,
+          fishPreviewLabel: s.fishPreview ? 'ซ่อนข้อความ' : 'ดูข้อความที่จะส่ง',
+          fishTogglePreview: () => this.setState({ fishPreview: !s.fishPreview }),
+          fishCopyLabel: s.fishCopied ? 'คัดลอกแล้ว' : 'คัดลอก',
+          fishCopy: () => {
+            const done = () => { this.setState({ fishCopied: true }); setTimeout(() => this.setState({ fishCopied: false }), 1800); };
+            try { navigator.clipboard.writeText(fishTextStr).then(done, () => { this.setState({ fishPreview: true }); }); }
+            catch (e) { this.setState({ fishPreview: true }); }
+          },
+          fishShare: () => {
+            const url = 'https://line.me/R/share?text=' + encodeURIComponent(fishTextStr);
+            const w = window.open(url, '_blank');
+            if (!w) location.href = url;
+          }
+        };
+      })(),
       isMonth: s.tab === 'month',
 
       entryHeadline: isToday ? 'บันทึกยอดขายวันนี้' : 'บันทึกยอดขาย ' + dText(ed),
@@ -2135,6 +2532,9 @@ class Component extends DCLogic {
       navMonthColor: s.tab === 'month' ? '#e3c995' : '#98989f',
       tabHistory: () => { this.setState({ tab: 'history' }); this.loadMonth(s.histMonth); },
       tabSettings: () => this.setState({ tab: 'settings' }),
+      tabFish: () => { this.setState({ tab: 'fish' }); for (let k = 0; k < 3; k++) { const mm = (TODAY.m - k + 12) % 12, yy = TODAY.m - k < 0 ? TODAY.y - 1 : TODAY.y; this.loadMonth(mm, false, yy); } },
+      navFishBg: s.tab === 'fish' ? 'rgba(255,255,255,.12)' : 'transparent',
+      navFishColor: s.tab === 'fish' ? '#e3c995' : '#98989f',
       navEntryBg: s.tab === 'entry' ? 'rgba(255,255,255,.12)' : 'transparent',
       navMonthBg: s.tab === 'month' ? 'rgba(255,255,255,.12)' : 'transparent',
       navHistoryBg: s.tab === 'history' ? 'rgba(255,255,255,.12)' : 'transparent',
