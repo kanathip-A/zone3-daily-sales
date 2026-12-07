@@ -744,7 +744,7 @@
             <div class="li" style="grid-template-columns:minmax(0,1fr) 76px 76px;gap:8px;cursor:default;padding:10px 12px 10px 16px">
               <span style="display:flex;flex-direction:column;min-width:0">
                 <span><span class="code">{{ r.code }}</span> <span class="fine">{{ r.name }}</span></span>
-                <span class="fine" style="font-size:11.5px">{{ r.hint }} <span style="color:#30d158">{{ r.savedMark }}</span></span>
+                <span class="fine" style="font-size:11.5px">{{ r.hint }} <span style="color:#30d158">{{ r.savedMark }}</span> <span style="color:#ff9f0a">{{ r.warn }}</span></span>
               </span>
               <input class="field num" type="text" inputmode="decimal" value="{{ r.value }}" onChange="{{ r.onInput }}" placeholder="–" aria-label="ปลาที่ใช้ {{ r.code }} (ตัว)" style="min-height:44px;padding:0 10px;text-align:right;font-size:18px;font-weight:600">
               <input class="field num" type="text" inputmode="decimal" value="{{ r.stock }}" onChange="{{ r.onStock }}" placeholder="–" aria-label="ปลาคงเหลือ {{ r.code }} (ตัว)" style="min-height:44px;padding:0 10px;text-align:right;font-size:18px;font-weight:600;background:rgba(100,210,255,.08)">
@@ -1151,7 +1151,7 @@ const HOLIDAYS = [
   ['2026-10-23','วันปิยมหาราช'],['2026-12-05','วันพ่อแห่งชาติ'],['2026-12-07','วันหยุดชดเชยวันพ่อแห่งชาติ'],
   ['2026-12-10','วันรัฐธรรมนูญ'],['2026-12-31','วันสิ้นปี']
 ];
-const APP_VERSION = '1.9.9';
+const APP_VERSION = '1.10.0';
 // แพลนปลา Salmon — อัตราส่วนปลา (ตัว/หมื่นบาท) จากไฟล์ "แบบฟอร์มบันทึกปลา_Salmon_พยากรณ์" ม.ค.–ก.ค. 69
 // คิดแบบถ่วงน้ำหนัก (ปลารวม ÷ ยอดขายรวม) ไม่รวมวันโปร Salmon Fes 23–27 มิ.ย., 6–10 ก.ค.
 const FISH_RATIO = { ACP: 0.865, TU: 0.772, MVR: 0.847, CAY: 0.899, YCR: 0.675, SMA: 0.724, ZR: 0.826, BU: 0.793, FPR: 0.845 };
@@ -1903,17 +1903,21 @@ class Component extends DCLogic {
   /* ---------- แพลนปลา ---------- */
   // อัตราส่วนปลา/หมื่นบาท: ใช้ข้อมูลที่บันทึกในแอป 120 วันล่าสุด (ถ่วงน้ำหนัก) เมื่อมีอย่างน้อย 14 วัน ไม่งั้นใช้ค่าตั้งต้นจากไฟล์
   fishRatio(code) {
-    let fs = 0, ss = 0, n = 0;
+    const pts = [];
     Object.keys(this.state.fishData).forEach(k => {
       const f = this.state.fishData[k][code];
       if (f == null) return;
-      const p = k.split('-'), o = { y: +p[0], m: +p[1] - 1, d: +p[2] };
       if (k >= isoOf(TODAY) || k < isoOf(addDays(TODAY, -120))) return;
+      const p = k.split('-'), o = { y: +p[0], m: +p[1] - 1, d: +p[2] };
       const sl = this.val(o.y, o.m, o.d, code);
-      if (!(sl > 0)) return;
-      fs += f; ss += sl; n++;
+      if (sl > 0) pts.push({ f: f, sl: sl });
     });
-    return n >= 14 && ss > 0 ? { r: fs / ss * 10000, n: n, live: true } : { r: FISH_RATIO[code], n: n, live: false };
+    // ตัดวันที่ผิดปกติ (กรอกผิด เช่น 1105 แทน 11.5 หรือ 0 วันที่ไม่ได้บันทึก): อัตราส่วนต่ำกว่า 0.3 เท่า หรือสูงกว่า 2.5 เท่าของค่ากลาง
+    const rs = pts.map(x => x.f / x.sl).sort((a, b) => a - b);
+    const med = rs.length ? rs[Math.floor(rs.length / 2)] : 0;
+    const ok = pts.filter(x => { const r = x.f / x.sl; return r >= med * 0.3 && r <= med * 2.5; });
+    const fs = ok.reduce((a, x) => a + x.f, 0), ss = ok.reduce((a, x) => a + x.sl, 0);
+    return ok.length >= 14 && ss > 0 ? { r: fs / ss * 10000, n: ok.length, out: pts.length - ok.length, live: true } : { r: FISH_RATIO[code], n: ok.length, out: pts.length - ok.length, live: false };
   }
 
   fishCfg() {
@@ -2144,6 +2148,7 @@ class Component extends DCLogic {
             return {
               code: code, name: FISH_NAME[code], value: v,
               hint: sl > 0 ? 'ขาย ' + fmt(sl) + ' · ควรใช้ ~' + est.toFixed(1) : 'ยังไม่มียอดขายวันนี้',
+              warn: v !== '' && est > 0 && (parseFloat(v) > est * 2.5 || parseFloat(v) < est * 0.3) ? 'ตัวเลขผิดปกติ ตรวจสอบอีกครั้ง' : '',
               savedMark: (saved[code] != null && s.fishBuf[code] == null) || (savedStk[code] != null && s.stockBuf[code] == null) ? 'บันทึกแล้ว' : '',
               stock: shownStk(code),
               onInput: ev => { const x = ev.target.value.replace(/[^0-9.]/g, ''); this.setState({ fishBuf: Object.assign({}, this.state.fishBuf, { [code]: x }), fishMsg: '' }); },
@@ -2209,7 +2214,7 @@ class Component extends DCLogic {
                 : 'นับคงเหลือ ' + br.stk.o.d + '/' + (br.stk.o.m + 1) + ' = ' + (Math.round(br.stk.qty * 10) / 10) + ' ตัว · หักออกจากรอบส่งแรกแล้ว') : 'ยังไม่ได้กรอกปลาคงเหลือก่อนวันเริ่มแพลน · คำนวณแบบไม่มีสต็อกยกมา',
               open: open, expanded: open ? 'true' : 'false', rot: open ? '180deg' : '0deg',
               onToggle: () => this.setState({ fishOpen: open ? null : br.code }),
-              ratioText: (() => { const q = this.fishRatio(br.code); return q.r.toFixed(3) + (q.live ? ' (จากที่บันทึก ' + q.n + ' วัน)' : ' (ค่าตั้งต้น)'); })(), headQty: c.hq,
+              ratioText: (() => { const q = this.fishRatio(br.code); return q.r.toFixed(3) + (q.live ? ' (จากที่บันทึก ' + q.n + ' วัน' + (q.out ? ' · ตัดค่าผิดปกติ ' + q.out + ' วัน' : '') + ')' : ' (ค่าตั้งต้น)'); })(), headQty: c.hq,
               headMinus: () => upd(x => { x.hq = Math.max(0, x.hq - 1); }),
               headPlus: () => upd(x => { x.hq = x.hq + 1; }),
               days: br.days.map(d => {
