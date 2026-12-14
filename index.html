@@ -849,6 +849,10 @@
             <sc-if value="{{ b.open }}" hint-placeholder-val="{{ false }}">
               <div style="padding:2px 12px 12px;display:flex;flex-direction:column;gap:6px">
                 <div class="fine" style="padding:0 4px 2px;line-height:1.5">{{ b.stockNote }}</div>
+                <div class="fine" style="padding:0 4px 2px">แตะตัวเลขเพื่อแก้ · วันถัดไปจะปรับให้อัตโนมัติ</div>
+                <sc-if value="{{ b.hasEdits }}" hint-placeholder-val="{{ false }}">
+                  <button class="btn-link" onClick="{{ b.resetEdits }}" style="align-self:flex-start;padding:0 4px;color:#e3c995">ล้างที่แก้ ใช้ค่าที่แอปคำนวณ</button>
+                </sc-if>
                 <sc-for list="{{ b.days }}" as="d" hint-placeholder-count="6">
                   <div style="display:grid;grid-template-columns:64px minmax(0,1fr) 62px 66px;align-items:center;gap:8px;padding:6px 8px;border-radius:14px;background:rgba(118,118,128,.12)">
                     <span style="display:flex;flex-direction:column">
@@ -856,7 +860,12 @@
                       <span class="fine num" style="font-size:11px">{{ d.salesText }}</span>
                     </span>
                     <button onClick="{{ d.onCycle }}" style="justify-self:start;min-height:32px;padding:0 12px;border-radius:999px;border:1px solid {{ d.stBorder }};background:{{ d.stBg }};color:{{ d.stColor }};font-size:12.5px;font-weight:600;cursor:pointer;white-space:nowrap">{{ d.status }}</button>
-                    <span class="num" style="text-align:right;font-size:16px;font-weight:600;color:{{ d.qtyColor }}">{{ d.qtyText }}</span>
+                    <sc-if value="{{ d.isSend }}" hint-placeholder-val="{{ true }}">
+                      <input class="field num" type="text" inputmode="numeric" value="{{ d.qtyVal }}" onChange="{{ d.onQty }}" aria-label="{{ d.qtyLabel }}" style="min-height:36px;width:100%;box-sizing:border-box;padding:0 8px;text-align:right;font-size:16px;font-weight:600;border:1px solid {{ d.qtyBorder }};color:{{ d.qtyInColor }}">
+                    </sc-if>
+                    <sc-if value="{{ d.notSend }}" hint-placeholder-val="{{ false }}">
+                      <span class="num" style="text-align:right;font-size:16px;font-weight:600;color:#636366">–</span>
+                    </sc-if>
                     <button onClick="{{ d.onHead }}" disabled="{{ d.headDisabled }}" style="min-height:32px;padding:0 8px;border-radius:999px;border:1px solid {{ d.headBorder }};background:{{ d.headBg }};color:{{ d.headColor }};font-size:12px;font-weight:600;cursor:pointer;white-space:nowrap">{{ d.headText }}</button>
                   </div>
                 </sc-for>
@@ -1194,7 +1203,7 @@ const HOLIDAYS = [
   ['2026-10-23','วันปิยมหาราช'],['2026-12-05','วันพ่อแห่งชาติ'],['2026-12-07','วันหยุดชดเชยวันพ่อแห่งชาติ'],
   ['2026-12-10','วันรัฐธรรมนูญ'],['2026-12-31','วันสิ้นปี']
 ];
-const APP_VERSION = '1.11.1';
+const APP_VERSION = '1.12.0';
 // แพลนปลา Salmon — อัตราส่วนปลา (ตัว/หมื่นบาท) จากไฟล์ "แบบฟอร์มบันทึกปลา_Salmon_พยากรณ์" ม.ค.–ก.ค. 69
 // คิดแบบถ่วงน้ำหนัก (ปลารวม ÷ ยอดขายรวม) ไม่รวมวันโปร Salmon Fes 23–27 มิ.ย., 6–10 ก.ค.
 const FISH_RATIO = { ACP: 0.865, TU: 0.772, MVR: 0.847, CAY: 0.899, YCR: 0.675, SMA: 0.724, ZR: 0.826, BU: 0.793, FPR: 0.845 };
@@ -1259,7 +1268,7 @@ class Component extends DCLogic {
     pdfUrl: '',
     photos: {},
     fishView: 'plan', fishDate: null, fishBuf: {}, stockBuf: {}, fishData: {}, fishStock: {}, fishSaving: false, fishMsg: '',
-    fishFrom: null, fishTo: null, fishSafety: 0.1, fishBuffer: 1, fishIn: {}, fishImportOpen: false, fishImportText: '', fishPlanMsg: '', fishPlanSaving: false, fishOpen: null, fishCfg: null, fishPreview: false, fishCopied: false,               // { 'YYYY-M': { 'YYYY-MM-DD': ['ACP', …] } } สาขาที่มีรูปใน Drive แล้ว
+    fishFrom: null, fishTo: null, fishSafety: 0.1, fishBuffer: 1, fishIn: {}, fishEdits: {}, fishImportOpen: false, fishImportText: '', fishPlanMsg: '', fishPlanSaving: false, fishOpen: null, fishCfg: null, fishPreview: false, fishCopied: false,               // { 'YYYY-M': { 'YYYY-MM-DD': ['ACP', …] } } สาขาที่มีรูปใน Drive แล้ว
     acc: null,
     op: null,
     histBranch: 'ALL',
@@ -2066,10 +2075,12 @@ class Component extends DCLogic {
           for (let k = 1; k <= 7; k++) { const n = addDays(o, k); if (status(n) === 'ส่ง') break; cover += use(n).fish * (1 + safety); E = n; }
           const need = cover + buf * use(addDays(E, 1)).fish - carry;
           const C = Math.max(prevC, Math.ceil(need / 4 - 1e-9) * 4);
-          qty = C - prevC; prevC = C; total += qty;
-          if (c.hd[new Date(o.y, o.m, o.d).getDay()]) { head = c.hq; heads += head; }
+          const ov = this.state.fishEdits[code + '|' + isoOf(o)];
+          // แก้ตัวเลขเอง: ใช้ค่าที่แก้ แล้ววันถัดไปคำนวณต่อจากยอดสะสมจริง (ชดเชยให้อัตโนมัติ)
+          qty = ov != null ? ov : C - prevC; prevC += qty; total += qty;
+          if (qty > 0 && c.hd[new Date(o.y, o.m, o.d).getDay()]) { head = c.hq; heads += head; }
         }
-        return { o: o, st: st, sales: u.sales, qty: qty, head: head };
+        return { o: o, st: st, sales: u.sales, qty: qty, head: head, edited: st === 'ส่ง' && this.state.fishEdits[code + '|' + isoOf(o)] != null };
       });
       return { code: code, days: days, total: total, heads: heads, L: L, carry: carry };
     });
@@ -2163,11 +2174,11 @@ class Component extends DCLogic {
     const out = ['ZONE 3️⃣🥂', 'แพลนปลารอบวันที่ : ' + range];
     plan.branches.forEach(br => {
       out.push('', '🚩สาขา : ' + FISH_NAME[br.code]);
-      if (br.L) out.push('ปลาคงเหลือ (นับ ' + dm(br.L.c.o) + ') = ' + (Math.round(br.L.count * 10) / 10) + ' ตัว' + (br.L.series.length ? ' · คาดเหลือเช้า ' + a.d + '/' + (a.m + 1) + ' ≈ ' + Math.round(br.carry) + ' ตัว' : ''));
+      if (br.L) out.push('ปลาคงเหลือ (นับ ' + dm(br.L.c.o) + ') = ' + (Math.round(br.L.count * 10) / 10) + ' ตัว' + (br.L.series.length ? '' : ''));
       out.push('แพลนปลาเข้าสาขาดังนี้');
       br.days.forEach(d => {
         const wd = WD_SHORT[new Date(d.o.y, d.o.m, d.o.d).getDay()];
-        out.push('🎣' + wd + dm(d.o) + ' = ' + (d.st === 'ส่ง' ? (d.qty ? d.qty + ' ตัว' : 'งด (ปลาคงเหลือพอ)') : d.st));
+        out.push('🎣' + wd + dm(d.o) + ' = ' + (d.st === 'ส่ง' ? (d.qty ? d.qty + ' ตัว' : 'งด') : d.st));
         if (d.head) out.push('หัวปลาตัดตรง = ' + d.head + ' หัว');
       });
       out.push('รวมแพลนปลาทั้งหมด = ' + br.total + ' ตัว', 'รวมหัวปลาตัดตรงทั้งหมด = ' + br.heads + ' หัว');
@@ -2401,6 +2412,8 @@ class Component extends DCLogic {
             const upd = fn => { const nc = JSON.parse(JSON.stringify(cfg)); fn(nc[br.code]); this.saveFishCfg(nc); };
             return {
               code: br.code, name: FISH_NAME[br.code],
+              hasEdits: br.days.some(d => d.edited),
+              resetEdits: () => { const ed = Object.assign({}, this.state.fishEdits); Object.keys(ed).forEach(k => { if (k.indexOf(br.code + '|') === 0) delete ed[k]; }); this.setState({ fishEdits: ed }); },
               totalText: br.total + ' ตัว', headsText: (br.L ? 'ยกมา ~' + Math.round(br.carry) + ' (นับ ' + br.L.c.o.d + '/' + (br.L.c.o.m + 1) + ') · ' : 'ไม่มีข้อมูลคงเหลือ · ') + (br.heads ? 'หัว ' + br.heads : 'ไม่มีหัว'),
               stockNote: br.L ? (isoOf(br.L.c.o) < isoOf(sun) ? '⚠ ยังไม่มียอด ' + sunText + ' · ' : '') + 'นับคงเหลือ ' + br.L.c.o.d + '/' + (br.L.c.o.m + 1) + ' = ' + r1(br.L.count)
                   + (br.L.series.length ? ' · + ปลาเข้าตามแพลน ' + r1(br.L.inSum) + ' − ใช้จริง ' + r1(br.L.actSum) + (br.L.fcSum ? ' − ใช้คาดการณ์ ' + r1(br.L.fcSum) : '') : '')
@@ -2423,6 +2436,12 @@ class Component extends DCLogic {
                   status: d.st, stBg: col[0], stBorder: col[1], stColor: col[2],
                   onCycle: () => upd(x => { x.st[wd] = FISH_STATUS[(FISH_STATUS.indexOf(x.st[wd]) + 1) % FISH_STATUS.length]; }),
                   qtyText: send ? (d.qty ? d.qty + ' ตัว' : '0 · พอ') : '–', qtyColor: send ? (d.qty ? '#ffffff' : '#30d158') : '#636366',
+                  isSend: send, notSend: !send, qtyVal: send ? String(d.qty || 0) : '',
+                  qtyBorder: d.edited ? 'rgba(212,180,131,.7)' : 'rgba(255,255,255,.12)', qtyInColor: d.edited ? '#e3c995' : (d.qty ? '#ffffff' : '#30d158'),
+                  qtyLabel: 'จำนวนปลา ' + br.code + ' ' + d.o.d + '/' + (d.o.m + 1),
+                  onQty: ev => { const k = br.code + '|' + isoOf(d.o); const v = String(ev.target.value).trim(); const ed = Object.assign({}, this.state.fishEdits);
+                    if (v === '') delete ed[k]; else { const n = Math.round(parseFloat(v)); if (!(n >= 0 && n < 1000)) return; ed[k] = n; }
+                    this.setState({ fishEdits: ed }); },
                   headText: send ? (c.hd[wd] ? 'หัว ' + c.hq : '+ หัว') : '',
                   headDisabled: !send,
                   headBg: send && c.hd[wd] ? 'rgba(212,180,131,.16)' : 'transparent',
