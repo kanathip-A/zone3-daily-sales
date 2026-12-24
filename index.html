@@ -1424,11 +1424,11 @@ const GUIDE_WHEN = [
   ['ก่อนปีใหม่', 'ตั้งเป้าปี 2570 ให้ครบ 12 เดือน', 'targets', 'warn']
 ];
 const GUIDE_H = {entry:900, keypad:844, month:850, history:640, fishplan:560, fishrec:620, targets:640};
-const APP_VERSION = '2.0.0';
+const APP_VERSION = '2.0.1';
 // แพลนปลา Salmon — อัตราส่วนปลา (ตัว/หมื่นบาท) จากไฟล์ "แบบฟอร์มบันทึกปลา_Salmon_พยากรณ์" ม.ค.–ก.ค. 69
 // คิดแบบถ่วงน้ำหนัก (ปลารวม ÷ ยอดขายรวม) ไม่รวมวันโปร Salmon Fes 23–27 มิ.ย., 6–10 ก.ค.
 const FISH_RATIO = { ACP: 0.865, TU: 0.772, MVR: 0.847, CAY: 0.899, YCR: 0.675, SMA: 0.724, ZR: 0.826, BU: 0.793, FPR: 0.845 };
-const FISH_ORDER = ['MVR', 'YCR', 'FPR', 'SMA', 'BU', 'ZR', 'TU', 'CAY', 'ACP'];
+const FISH_ORDER = ['ACP', 'ZR', 'TU', 'FPR', 'BU', 'MVR', 'CAY', 'SMA', 'YCR'];
 const FISH_NAME = { MVR: 'มาร์เก็ตวิลเลจ รังสิต', YCR: 'ยิ่งเจริญ', FPR: 'ฟิวเจอร์พาร์ครังสิต', SMA: 'สายไหม', BU: 'ม.กรุงเทพ', ZR: 'เซียร์รังสิต', TU: 'ม.ธรรมศาสตร์', CAY: 'เซ็นทรัลอยุธยา', ACP: 'อยุธยาซิตี้พาร์ค' };
 // ค่าเริ่มต้นรายวันของสัปดาห์ (0=อา … 6=ส) จากแพลนตัวอย่าง — แตะเปลี่ยนในแอปแล้วจะจำค่าใหม่
 const FISH_SKIP = { MVR: { 1: 'งด', 3: 'นับ Stock YAS' }, YCR: { 1: 'งด', 2: 'งด' }, FPR: { 3: 'นับ Stock YAS' }, SMA: { 1: 'งด', 2: 'งด' },
